@@ -685,7 +685,7 @@ function Home({ onNavigate, onMentorClick, setIsCourseDetailActive, setSearchQue
             className="dashboard-search-btn-v2" 
             onClick={handleSearchClick}
             style={{
-              background: '#2a7eff',
+              background: '#41568c',
               color: 'white',
               border: 'none',
               padding: '8px 16px',
@@ -1048,20 +1048,20 @@ function Home({ onNavigate, onMentorClick, setIsCourseDetailActive, setSearchQue
                 {/* Stylized Progress Curve */}
                 <path
                   className="graph-area"
-                  d={`M 0 120 L 0 100 C 100 90, 200 ${110 - (overallLearningProgress * 0.8)}, 400 ${100 - (overallLearningProgress * 0.9)} L 400 120 Z`}
+                  d={`M 0 120 L 0 100 C 100 90, 200 ${110 - (overallLearningProgress * 0.5)}, 400 ${110 - (overallLearningProgress * 0.65)} L 400 120 Z`}
                 />
                 <path
                   className="graph-path"
-                  d={`M 0 100 C 100 90, 200 ${110 - (overallLearningProgress * 0.8)}, 400 ${100 - (overallLearningProgress * 0.9)}`}
+                  d={`M 0 100 C 100 90, 200 ${110 - (overallLearningProgress * 0.5)}, 400 ${110 - (overallLearningProgress * 0.65)}`}
                 />
 
                 {/* Data Points */}
                 <circle className="graph-point" cx="0" cy="100" r="4" style={{ animationDelay: '0.1s' }} />
-                <circle className="graph-point" cx="200" cy={110 - (overallLearningProgress * 0.8)} r="4" style={{ animationDelay: '0.3s' }} />
-                <circle className="graph-point" cx="400" cy={100 - (overallLearningProgress * 0.9)} r="4" style={{ animationDelay: '0.5s' }} />
+                <circle className="graph-point" cx="200" cy={110 - (overallLearningProgress * 0.5)} r="4" style={{ animationDelay: '0.3s' }} />
+                <circle className="graph-point" cx="400" cy={110 - (overallLearningProgress * 0.65)} r="4" style={{ animationDelay: '0.5s' }} />
               </svg>
 
-              <div style={{ position: 'absolute', top: '15px', right: '32px', textAlign: 'right', zIndex: 10 }}>
+              <div style={{ position: 'absolute', top: '0px', right: '48px', textAlign: 'right', zIndex: 10, background: 'rgba(255, 255, 255, 0.9)', padding: '4px 12px', borderRadius: '8px' }}>
                 <span style={{ fontSize: '24px', fontWeight: '800', color: '#2a7eff', display: 'block' }}>{overallLearningProgress}%</span>
                 <span style={{ fontSize: '10px', color: '#64748b', textTransform: 'uppercase', letterSpacing: '1px' }}>Current Velocity</span>
               </div>
