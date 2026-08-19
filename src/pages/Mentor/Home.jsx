@@ -843,11 +843,11 @@ function MentorHome({ onNavigate, onEnterClassroom }) {
                         </linearGradient>
                       </defs>
                       <path
-                        d={`M 0 120 L 0 100 C 100 90, 200 ${110 - (avgProgress * 0.8)}, 400 ${100 - (avgProgress * 0.9)} L 400 120 Z`}
+                        d={`M 0 120 L 0 100 C 100 100, 100 ${110 - (avgProgress * 0.8)}, 200 ${110 - (avgProgress * 0.8)} C 300 ${110 - (avgProgress * 0.8)}, 300 ${100 - (avgProgress * 0.9)}, 400 ${100 - (avgProgress * 0.9)} L 400 120 Z`}
                         fill="url(#graphGradientMentorNew)"
                       />
                       <path
-                        d={`M 0 100 C 100 90, 200 ${110 - (avgProgress * 0.8)}, 400 ${100 - (avgProgress * 0.9)}`}
+                        d={`M 0 100 C 100 100, 100 ${110 - (avgProgress * 0.8)}, 200 ${110 - (avgProgress * 0.8)} C 300 ${110 - (avgProgress * 0.8)}, 300 ${100 - (avgProgress * 0.9)}, 400 ${100 - (avgProgress * 0.9)}`}
                         fill="none"
                         stroke="#2a7eff"
                         strokeWidth="4"

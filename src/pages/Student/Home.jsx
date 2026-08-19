@@ -1048,11 +1048,11 @@ function Home({ onNavigate, onMentorClick, setIsCourseDetailActive, setSearchQue
                 {/* Stylized Progress Curve */}
                 <path
                   className="graph-area"
-                  d={`M 0 120 L 0 100 C 100 90, 200 ${110 - (overallLearningProgress * 0.5)}, 400 ${110 - (overallLearningProgress * 0.65)} L 400 120 Z`}
+                  d={`M 0 120 L 0 100 C 100 100, 100 ${110 - (overallLearningProgress * 0.5)}, 200 ${110 - (overallLearningProgress * 0.5)} C 300 ${110 - (overallLearningProgress * 0.5)}, 300 ${110 - (overallLearningProgress * 0.65)}, 400 ${110 - (overallLearningProgress * 0.65)} L 400 120 Z`}
                 />
                 <path
                   className="graph-path"
-                  d={`M 0 100 C 100 90, 200 ${110 - (overallLearningProgress * 0.5)}, 400 ${110 - (overallLearningProgress * 0.65)}`}
+                  d={`M 0 100 C 100 100, 100 ${110 - (overallLearningProgress * 0.5)}, 200 ${110 - (overallLearningProgress * 0.5)} C 300 ${110 - (overallLearningProgress * 0.5)}, 300 ${110 - (overallLearningProgress * 0.65)}, 400 ${110 - (overallLearningProgress * 0.65)}`}
                 />
 
                 {/* Data Points */}
