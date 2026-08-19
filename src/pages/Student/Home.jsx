@@ -31,7 +31,7 @@ function Home({ onNavigate, onMentorClick, setIsCourseDetailActive, setSearchQue
   const [searchTerm, setSearchTerm] = useState('')
 
   const handleSearch = (e) => {
-    if (e.key === 'Enter' && searchTerm.trim()) {
+    if (e.key === 'Enter') {
       if (setSearchQuery) {
         setSearchQuery(searchTerm.trim())
       }
@@ -42,13 +42,11 @@ function Home({ onNavigate, onMentorClick, setIsCourseDetailActive, setSearchQue
   }
 
   const handleSearchClick = () => {
-    if (searchTerm.trim()) {
-      if (setSearchQuery) {
-        setSearchQuery(searchTerm.trim())
-      }
-      if (onNavigate) {
-        onNavigate('Explore')
-      }
+    if (setSearchQuery) {
+      setSearchQuery(searchTerm.trim())
+    }
+    if (onNavigate) {
+      onNavigate('Explore')
     }
   }
 
@@ -687,7 +685,7 @@ function Home({ onNavigate, onMentorClick, setIsCourseDetailActive, setSearchQue
             className="dashboard-search-btn-v2" 
             onClick={handleSearchClick}
             style={{
-              background: '#0ca5e9',
+              background: '#2a7eff',
               color: 'white',
               border: 'none',
               padding: '8px 16px',
@@ -1063,7 +1061,7 @@ function Home({ onNavigate, onMentorClick, setIsCourseDetailActive, setSearchQue
                 <circle className="graph-point" cx="400" cy={100 - (overallLearningProgress * 0.9)} r="4" style={{ animationDelay: '0.5s' }} />
               </svg>
 
-              <div style={{ position: 'absolute', top: '15px', right: '20px', textAlign: 'right' }}>
+              <div style={{ position: 'absolute', top: '15px', right: '32px', textAlign: 'right', zIndex: 10 }}>
                 <span style={{ fontSize: '24px', fontWeight: '800', color: '#2a7eff', display: 'block' }}>{overallLearningProgress}%</span>
                 <span style={{ fontSize: '10px', color: '#64748b', textTransform: 'uppercase', letterSpacing: '1px' }}>Current Velocity</span>
               </div>

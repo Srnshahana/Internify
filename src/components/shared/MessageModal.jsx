@@ -1,4 +1,5 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 
 const MessageModal = ({ isOpen, onClose, title, message, type = 'info', onConfirm, secondaryAction }) => {
     if (!isOpen) return null;
@@ -21,8 +22,8 @@ const MessageModal = ({ isOpen, onClose, title, message, type = 'info', onConfir
         typeClass = 'error';
     }
 
-    return (
-        <div className="course-modal-overlay" onClick={onClose} style={{ zIndex: 100000 }}>
+    return createPortal(
+        <div className="course-modal-overlay" onClick={onClose} style={{ zIndex: 100000, position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, display: 'flex' }}>
             <div
                 className={`course-modal-content message-modal ${typeClass}`}
                 onClick={(e) => e.stopPropagation()}
@@ -106,7 +107,8 @@ const MessageModal = ({ isOpen, onClose, title, message, type = 'info', onConfir
                     </div>
                 </div>
             </div>
-        </div>
+        </div>,
+        document.body
     );
 };
 

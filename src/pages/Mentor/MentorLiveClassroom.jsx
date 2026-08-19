@@ -610,9 +610,11 @@ function MentorLiveClassroom({ course, onBack, onNavigate }) {
       console.log('📤 Sending to DB (type is omitted for DB):', pendingMsg)
 
       // Optimistically update the UI so the user sees it immediately
+      const tempIdStr = Date.now().toString() + '-mentor';
       const optimisticMsg = {
         ...pendingMsg,
-        id: Date.now(), // temporary ID
+        id: tempIdStr, // temporary ID
+        tempId: tempIdStr, // Added tempId for broadcast deduplication
         from: 'learner', // Right side for YOU
         type: 'text',   // REQUIRED for UI to show the text
         time: new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true }),
@@ -1301,6 +1303,7 @@ function MentorLiveClassroom({ course, onBack, onNavigate }) {
 
     const TWENTY_MINUTES_MS = 20 * 60 * 1000;
     const isOverlap = scheduledClasses.some(cls => {
+      if (cls.is_complete) return false; // Ignore completed classes
       const clsTime = new Date(cls.scheduled_date).getTime();
       return Math.abs(clsTime - selectedTime) < TWENTY_MINUTES_MS;
     });
@@ -1652,6 +1655,8 @@ function MentorLiveClassroom({ course, onBack, onNavigate }) {
       const isOverlap = scheduledClasses.some(cls => {
         // Don't compare against the class we are rescheduling
         if (cls.id === selectedSession.id) return false;
+        // Don't compare against completed classes
+        if (cls.is_complete) return false;
         const clsTime = new Date(cls.scheduled_date).getTime();
         return Math.abs(clsTime - selectedTime) < TWENTY_MINUTES_MS;
       });
@@ -1971,7 +1976,7 @@ function MentorLiveClassroom({ course, onBack, onNavigate }) {
                   className="live-complete-btn-v2"
                   onClick={() => setShowAssessmentListModal(true)}
                   title="Assessments"
-                  style={{ background: 'rgba(34, 197, 94, 0.1)', color: '#22c55e', border: '1px solid rgba(34, 197, 94, 0.2)' }}
+                  style={{ background: 'rgba(42, 126, 255, 0.1)', color: '#2a7eff', border: '1px solid rgba(42, 126, 255, 0.2)' }}
                 >
                   <span className="material-symbols-outlined">assignment</span>
                 </button>
@@ -3203,6 +3208,76 @@ function MentorLiveClassroom({ course, onBack, onNavigate }) {
                                 >
                                   <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>calendar_month</span>
                                   Reschedule
+                                </button>
+                                <button
+                                  style={{
+                                    padding: '8px 16px',
+                                    fontSize: '13px',
+                                    background: '#ecfdf5',
+                                    border: '1px solid #a7f3d0',
+                                    borderRadius: '6px',
+                                    color: '#059669',
+                                    cursor: 'pointer',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    gap: '6px'
+                                  }}
+                                  onClick={async () => {
+                                    if (session.scheduled_date) {
+                                      const classTime = new Date(session.scheduled_date).getTime();
+                                      if (Date.now() < classTime) {
+                                        showModal('Notice', 'You cannot mark this class as complete before its scheduled time.', 'info');
+                                        return;
+                                      }
+                                    }
+                                    try {
+                                      const { error } = await supabase
+                                        .from('scheduled_classes')
+                                        .update({ is_complete: true })
+                                        .eq('id', session.id);
+                                      if (error) throw error;
+                                      
+                                      if (session.session_id && course) {
+                                         await supabase.from('course_session_progress').upsert({
+                                           course_id: session.course_id || course.course_id || course.id,
+                                           session_id: session.session_id,
+                                           mentor_id: session.mentor_id || localStorage.getItem('auth_id'),
+                                           student_id: session.student_id || course.student_id,
+                                           is_completed: true
+                                         }, { onConflict: 'course_id,session_id,mentor_id,student_id' });
+                                      }
+
+                                      setScheduledClasses(prev => {
+                                        const updated = prev.map(s => s.id === session.id ? { ...s, is_complete: true } : s);
+                                        return [...updated].sort((a, b) => {
+                                          if (a.is_complete === b.is_complete) return 0;
+                                          return a.is_complete ? 1 : -1;
+                                        });
+                                      });
+                                      
+                                      setSessions((prev) => {
+                                        if (!prev.length) return prev;
+                                        const updated = prev.map((s) => (String(s.id) === String(session.session_id) ? { ...s, status: 'completed' } : s));
+                                        if (String(session.session_id) === String(activeSessionId)) {
+                                          const currentIndex = updated.findIndex(s => String(s.id) === String(session.session_id));
+                                          if (currentIndex !== -1) {
+                                            const nextIndex = updated.findIndex((_, i) => i > currentIndex);
+                                            if (nextIndex !== -1) setActiveSessionId(updated[nextIndex].id);
+                                          }
+                                        }
+                                        return updated;
+                                      });
+
+                                      showModal('Success', 'Class marked as complete.', 'success');
+                                    } catch (err) {
+                                      console.error('Error marking complete:', err);
+                                      showModal('Error', 'Failed to mark class as complete.', 'error');
+                                    }
+                                  }}
+                                >
+                                  <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>check_circle</span>
+                                  Mark as Complete
                                 </button>
                               </div>
                             )}
