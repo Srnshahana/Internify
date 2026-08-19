@@ -1158,7 +1158,21 @@ function Home({ onNavigate, onMentorClick, setIsCourseDetailActive, setSearchQue
               Coming Soon
             </button>
             <button
-              style={{ marginTop: '16px', background: 'none', border: 'none', color: '#64748b', fontSize: '14px', cursor: 'pointer', textDecoration: 'underline' }}
+              style={{ 
+                marginTop: '12px', 
+                width: '100%', 
+                padding: '14px', 
+                borderRadius: '12px', 
+                fontSize: '16px', 
+                fontWeight: '600', 
+                background: '#f1f5f9', 
+                border: '1px solid #e2e8f0', 
+                color: '#475569', 
+                cursor: 'pointer',
+                transition: 'background 0.2s'
+              }}
+              onMouseEnter={(e) => e.currentTarget.style.background = '#e2e8f0'}
+              onMouseLeave={(e) => e.currentTarget.style.background = '#f1f5f9'}
               onClick={() => setShowComingSoonModal(false)}
             >
               Close
