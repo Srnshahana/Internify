@@ -1165,14 +1165,27 @@ function Home({ onNavigate, onMentorClick, setIsCourseDetailActive, setSearchQue
                 borderRadius: '12px', 
                 fontSize: '16px', 
                 fontWeight: '600', 
-                background: '#f1f5f9', 
+                background: '#ffffff', 
                 border: '1px solid #e2e8f0', 
-                color: '#475569', 
+                color: '#64748b', 
                 cursor: 'pointer',
-                transition: 'background 0.2s'
+                transition: 'all 0.3s ease',
+                boxShadow: '0 2px 4px rgba(0, 0, 0, 0.02)'
               }}
-              onMouseEnter={(e) => e.currentTarget.style.background = '#e2e8f0'}
-              onMouseLeave={(e) => e.currentTarget.style.background = '#f1f5f9'}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = '#f8fafc';
+                e.currentTarget.style.color = '#334155';
+                e.currentTarget.style.borderColor = '#cbd5e1';
+                e.currentTarget.style.transform = 'translateY(-1px)';
+                e.currentTarget.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.04)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = '#ffffff';
+                e.currentTarget.style.color = '#64748b';
+                e.currentTarget.style.borderColor = '#e2e8f0';
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.boxShadow = '0 2px 4px rgba(0, 0, 0, 0.02)';
+              }}
               onClick={() => setShowComingSoonModal(false)}
             >
               Close

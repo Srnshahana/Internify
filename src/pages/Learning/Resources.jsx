@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import supabase from "../../supabaseClient.js";
 import { AnimatedGridLines } from "../../components/AnimatedGridLines";
 
@@ -38,6 +39,7 @@ const renderStars = (rating) => {
 // No hardcoded categories
 
 function Resources({ onBack, mentors = [], onBookSession, onMentorClick }) {
+  const navigate = useNavigate();
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [selectedCourse, setSelectedCourse] = useState(null);
   const [resourcesData, setResourcesData] = useState([]);
@@ -498,23 +500,26 @@ function Resources({ onBack, mentors = [], onBookSession, onMentorClick }) {
                             className="mentor-meta"
                             style={{
                               display: "flex",
+                              justifyContent: "flex-start",
                               alignItems: "center",
                               gap: "0.5rem",
                               marginBottom: "0.25rem",
                             }}
                           >
-                            <span
-                              style={{
-                                background: "#eff6ff",
-                                color: "#2a7eff",
-                                padding: "0.25rem 0.75rem",
-                                borderRadius: "6px",
-                                fontSize: "0.75rem",
-                                fontWeight: 600,
-                              }}
-                            >
-                              {mentor.company}
-                            </span>
+                            {mentor.company && (
+                              <span
+                                style={{
+                                  background: "#eff6ff",
+                                  color: "#2a7eff",
+                                  padding: "0.25rem 0.75rem",
+                                  borderRadius: "6px",
+                                  fontSize: "0.75rem",
+                                  fontWeight: 600,
+                                }}
+                              >
+                                {mentor.company}
+                              </span>
+                            )}
                             {mentor.assured && (
                               <span
                                 className="material-symbols-outlined"
@@ -1025,23 +1030,26 @@ function Resources({ onBack, mentors = [], onBookSession, onMentorClick }) {
                           className="mentor-meta"
                           style={{
                             display: "flex",
+                            justifyContent: "flex-start",
                             alignItems: "center",
                             gap: "0.5rem",
                             marginBottom: "0.25rem",
                           }}
                         >
-                          <span
-                            style={{
-                              background: "#eff6ff",
-                              color: "#2a7eff",
-                              padding: "0.25rem 0.75rem",
-                              borderRadius: "6px",
-                              fontSize: "0.75rem",
-                              fontWeight: 600,
-                            }}
-                          >
-                            {mentor.company}
-                          </span>
+                          {mentor.company && (
+                            <span
+                              style={{
+                                background: "#eff6ff",
+                                color: "#2a7eff",
+                                padding: "0.25rem 0.75rem",
+                                borderRadius: "6px",
+                                fontSize: "0.75rem",
+                                fontWeight: 600,
+                              }}
+                            >
+                              {mentor.company}
+                            </span>
+                          )}
                           {mentor.assured && (
                             <span
                               className="material-symbols-outlined"
@@ -1149,7 +1157,7 @@ function Resources({ onBack, mentors = [], onBookSession, onMentorClick }) {
                 href="#"
                 onClick={(e) => {
                   e.preventDefault();
-                  onBack?.();
+                  navigate('/explore');
                 }}
               >
                 Browse all mentors
