@@ -52843,15 +52843,17 @@ canvas.distill-layer-fx {
   border-radius: 9999px;
 }
 
-/* Bottom Content for Course Cards */
+/* Inner Content Container for Course Cards */
 .distill-mentor-bottom {
   position: absolute;
-  bottom: 4cqw;
+  top: 10.5cqw;
+  bottom: 3.4cqw;
   left: 4.4cqw;
   right: 4.4cqw;
   display: flex;
   flex-direction: column;
-  gap: 2.5cqw;
+  justify-content: space-between;
+  gap: 1.3cqw;
   z-index: 10;
 }
 
@@ -52887,7 +52889,7 @@ canvas.distill-layer-fx {
 .distill-card-item .stats-group {
   display: flex;
   align-items: flex-end;
-  gap: 4cqw;
+  gap: 3.6cqw;
 }
 
 .distill-card-item .stat-box {
@@ -52898,27 +52900,27 @@ canvas.distill-layer-fx {
 .distill-card-item .stat-val {
   font-family: "Newsreader", Georgia, serif;
   font-weight: 400;
-  font-size: 6.4cqw;
-  line-height: 0.95;
+  font-size: 5.2cqw;
+  line-height: 0.96;
   letter-spacing: -0.03em;
   color: #0F1115;
 }
 
 .distill-card-item .stat-lbl {
-  font-size: 1.75cqw;
+  font-size: 1.6cqw;
   color: #475569;
-  margin-top: 0.6cqw;
+  margin-top: 0.5cqw;
 }
 
 .distill-card-item .stats-divider {
   width: 1px;
-  height: 5.5cqw;
+  height: 4.6cqw;
   background: rgba(15, 23, 42, 0.14);
 }
 
 .distill-card-item .home-tagline {
-  font-size: 2.05cqw;
-  line-height: 1.38;
+  font-size: 1.85cqw;
+  line-height: 1.35;
   color: #334155;
 }
 
@@ -53441,25 +53443,140 @@ canvas.distill-layer-fx {
   z-index: 1;
 }
 
+.distill-course-top-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.distill-course-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  margin-bottom: 0.65cqw;
+}
+
 .distill-course-track {
   display: inline-block;
-  font-size: 1.65cqw;
+  font-size: 1.55cqw;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: #1D4ED8;
-  margin-bottom: 0.7cqw;
+}
+
+.distill-course-level {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.45cqw;
+  font-weight: 500;
+  color: #1E40AF;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(59, 130, 246, 0.28);
+  border-radius: 9999px;
+  padding: 0.3cqw 1.3cqw;
 }
 
 .distill-course-title {
   font-family: "Newsreader", Georgia, serif;
-  font-size: 4cqw;
+  font-size: 3.55cqw;
   font-weight: 400;
-  line-height: 1.08;
+  line-height: 1.06;
   letter-spacing: -0.025em;
   color: #0F1115;
   margin: 0;
-  max-width: 92%;
+  max-width: 96%;
+}
+
+.distill-course-summary {
+  font-size: 1.85cqw;
+  line-height: 1.38;
+  color: #334155;
+  margin: 1cqw 0 0 0;
+  max-width: 96%;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.distill-course-modules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85cqw;
+}
+
+.distill-course-module-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55cqw;
+  font-size: 1.5cqw;
+  color: #1E293B;
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid rgba(59, 130, 246, 0.22);
+  border-radius: 9999px;
+  padding: 0.48cqw 1.25cqw;
+  white-space: nowrap;
+}
+
+.distill-module-check {
+  color: #2563EB;
+  font-weight: 600;
+}
+
+.distill-course-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2.8cqw;
+  padding-top: 0.9cqw;
+  border-top: 1px solid rgba(59, 130, 246, 0.16);
+}
+
+.distill-course-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65cqw;
+  font-size: 1.6cqw;
+  color: #1E3A8A;
+}
+
+.distill-course-meta-item .material-symbols-outlined {
+  font-size: 1.9cqw;
+  color: #2563EB;
+}
+
+.distill-course-bottom-block {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2cqw;
+}
+
+.distill-course-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+}
+
+.distill-course-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5cqw;
+  font-size: 1.75cqw;
+  font-weight: 500;
+  color: #1D4ED8;
+  white-space: nowrap;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.distill-course-cta .material-symbols-outlined {
+  font-size: 1.95cqw;
+}
+
+.distill-card-item:hover .distill-course-cta {
+  color: #1E40AF;
+  transform: translateX(0.35cqw);
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -53478,6 +53595,17 @@ canvas.distill-layer-fx {
   padding: 0 3.5rem;
   margin-bottom: 1.75rem;
   align-items: flex-end;
+  gap: 2rem;
+}
+
+.mentors-linear-desc {
+  margin: 14px 0 0;
+  max-width: 600px;
+  font-size: clamp(1rem, 1.15vw, 1.18rem);
+  line-height: 1.55;
+  color: #475569;
+  font-weight: 400;
+  letter-spacing: -0.012em;
 }
 
 .mentors-linear-stage {
@@ -53563,7 +53691,13 @@ canvas.distill-layer-fx {
   }
   .mentors-linear-header {
     padding: 0 1.25rem;
-    align-items: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .mentors-linear-desc {
+    margin-top: 10px;
+    font-size: 0.98rem;
   }
   .mentors-linear-stage {
     height: 460px;

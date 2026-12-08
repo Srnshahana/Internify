@@ -1046,6 +1046,9 @@ export default function LandingPage({
               <h2 className="stitch-courses-title">
                 Learn Directly From <em>Industry Mentors</em>
               </h2>
+              <p className="mentors-linear-desc">
+                Book 1-on-1 sessions with senior engineers, AI researchers, and product leaders from top companies for personalized portfolio reviews, mock interviews, and career roadmaps.
+              </p>
             </div>
             <div className="stitch-carousel-nav">
               <button className="stitch-nav-btn" onClick={() => scrollCarousel('left')} aria-label="Previous mentor">

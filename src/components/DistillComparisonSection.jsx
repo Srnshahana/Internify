@@ -8,6 +8,9 @@ const COURSE_CARDS = [
     title: 'Artificial Intelligence & Machine Learning',
     track: 'Future Tech',
     badge: 'Most Popular',
+    level: 'Beginner to Pro',
+    projects: '4 Capstone Builds',
+    format: 'Live + 1-on-1 Mentor',
     stat1Val: '7x',
     stat1Lbl: 'Job Growth',
     stat2Val: '12 Wks',
@@ -20,7 +23,9 @@ const COURSE_CARDS = [
     pct: 92,
     url: 'internify.com/courses/ai-ml',
     bg: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=80',
-    tagline: 'Free access until 30/06/2026 — Build production neural networks, LLM agents, and TensorFlow systems.',
+    summary: 'Build production neural networks, LLM agents, RAG workflows, and TensorFlow models from scratch.',
+    modules: ['Python & ML Math', 'Transformers & LLMs', 'RAG & TensorFlow Serving'],
+    tagline: 'Free access until 30/06/2026',
     menu: ['PYTHON', 'NEURAL NETS', 'TENSORFLOW'],
     activeMenu: 'PYTHON',
     html: `<course id="ai-ml" track="Future Tech">
@@ -32,8 +37,8 @@ workflows ready for production deployment.</p>
   <ul>
     <li>Market Demand: 7x global AI job growth</li>
     <li>Duration: 12-week mentor-led live cohort</li>
+    <li>Projects: 4 Production AI Capstone Builds</li>
     <li>Rating: 4.9 / 5.0 (420+ graduates)</li>
-    <li>Offer: Free early access until 30/06/2026</li>
   </ul>
   <h2>Syllabus Modules</h2>
   <ul>
@@ -49,6 +54,9 @@ workflows ready for production deployment.</p>
     title: 'Digital Security Specialist',
     track: 'Cyber Defense',
     badge: 'High Demand',
+    level: 'Intermediate',
+    projects: '6 Live Attack Labs',
+    format: 'Sandbox + Mentor',
     stat1Val: '4M+',
     stat1Lbl: 'Job Shortage',
     stat2Val: '10 Wks',
@@ -61,7 +69,9 @@ workflows ready for production deployment.</p>
     pct: 93,
     url: 'internify.com/courses/security',
     bg: 'https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?auto=format&fit=crop&w=1200&q=80',
-    tagline: 'Limited seats — act fast. Master offensive penetration testing, Linux hardening, and OSINT defense.',
+    summary: 'Master offensive penetration testing, Linux privilege escalation, OSINT intelligence, and zero-trust defense.',
+    modules: ['Pentesting & Audits', 'Linux Hardening', 'OSINT & Firewalls'],
+    tagline: 'Limited seats — act fast',
     menu: ['PENTESTING', 'LINUX', 'FIREWALLS'],
     activeMenu: 'PENTESTING',
     html: `<course id="digital-security" track="Cyber Defense">
@@ -73,6 +83,7 @@ and enterprise cloud defense drills.</p>
   <ul>
     <li>Industry Gap: 4M+ unfilled security roles</li>
     <li>Duration: 10 weeks of live lab sprints</li>
+    <li>Hands-On: 6 Live Red/Blue Team Attack Labs</li>
     <li>Rating: 4.9 / 5.0 satisfaction score</li>
   </ul>
   <h2>Syllabus Modules</h2>
@@ -89,6 +100,9 @@ and enterprise cloud defense drills.</p>
     title: 'Data Science & Analytics',
     track: 'Data Intelligence',
     badge: 'New Batch',
+    level: 'Beginner Friendly',
+    projects: '5 Case Studies',
+    format: 'Live + SQL Drills',
     stat1Val: '35%',
     stat1Lbl: 'Faster Growth',
     stat2Val: '12 Wks',
@@ -101,7 +115,9 @@ and enterprise cloud defense drills.</p>
     pct: 91,
     url: 'internify.com/courses/data-science',
     bg: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
-    tagline: 'Batch starting 01/04/2026 — Turn messy enterprise datasets into predictive models and BI dashboards.',
+    summary: 'Turn messy enterprise datasets into causal A/B experiments, predictive models, and executive BI dashboards.',
+    modules: ['SQL Window Functions', 'Python & A/B Inference', 'Executive Tableau BI'],
+    tagline: 'Batch starting 01/04/2026',
     menu: ['SQL & PYTHON', 'TABLEAU', 'STATISTICS'],
     activeMenu: 'SQL & PYTHON',
     html: `<course id="data-science" track="Data Intelligence">
@@ -113,6 +129,7 @@ revenue models using SQL, Python, and Tableau.</p>
   <ul>
     <li>Career Velocity: 35% faster promotion trajectory</li>
     <li>Duration: 12-week portfolio-first sprint</li>
+    <li>Projects: 5 Enterprise Analytics Case Studies</li>
     <li>Rating: 4.8 / 5.0 learner score</li>
   </ul>
   <h2>Syllabus Modules</h2>
@@ -129,6 +146,9 @@ revenue models using SQL, Python, and Tableau.</p>
     title: 'Digital Marketing & AI Strategy',
     track: 'AI Strategy',
     badge: 'Trending',
+    level: 'All Levels',
+    projects: '4 Live Campaigns',
+    format: 'Cohort + Audits',
     stat1Val: '443%',
     stat1Lbl: 'Skill Demand',
     stat2Val: '8 Wks',
@@ -141,7 +161,9 @@ revenue models using SQL, Python, and Tableau.</p>
     pct: 88,
     url: 'internify.com/courses/ai-marketing',
     bg: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80',
-    tagline: 'Enroll before 15/05/2026 — Automate SEO growth loops, paid acquisition, and AI content engines.',
+    summary: 'Automate programmatic SEO growth loops, multi-channel GA4 attribution, paid ads, and AI content engines.',
+    modules: ['Programmatic SEO', 'GA4 Attribution', 'AI Ad Optimization'],
+    tagline: 'Enroll before 15/05/2026',
     menu: ['SEO GROWTH', 'ANALYTICS', 'CONTENT AI'],
     activeMenu: 'SEO GROWTH',
     html: `<course id="digital-marketing" track="AI Strategy">
@@ -153,6 +175,7 @@ and generative content workflows.</p>
   <ul>
     <li>Market Surge: 443% AI marketing demand growth</li>
     <li>Duration: 8 weeks of live growth campaigns</li>
+    <li>Hands-On: 4 Real Ad & SEO Campaign Launches</li>
     <li>Rating: 4.9 / 5.0 cohort rating</li>
   </ul>
   <h2>Syllabus Modules</h2>
@@ -169,6 +192,9 @@ and generative content workflows.</p>
     title: 'Full-Stack System Architecture',
     track: 'Cloud & Backend',
     badge: 'Career Track',
+    level: 'Intermediate',
+    projects: '3 SaaS Builds',
+    format: 'Code Reviews + AWS',
     stat1Val: '3.2x',
     stat1Lbl: 'Hiring Rate',
     stat2Val: '14 Wks',
@@ -181,7 +207,9 @@ and generative content workflows.</p>
     pct: 91,
     url: 'internify.com/courses/fullstack',
     bg: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80',
-    tagline: 'Ship resilient distributed APIs, React UI systems, PostgreSQL schemas, and CI/CD cloud clusters.',
+    summary: 'Engineer scalable React UIs, high-concurrency Node.js APIs, indexed PostgreSQL, and AWS CI/CD clusters.',
+    modules: ['React Architecture', 'PostgreSQL & APIs', 'Docker & AWS CI/CD'],
+    tagline: 'Weekly senior engineering code reviews',
     menu: ['REACT & NODE', 'POSTGRESQL', 'AWS CLOUD'],
     activeMenu: 'REACT & NODE',
     html: `<course id="fullstack-architecture" track="Cloud & Backend">
@@ -193,6 +221,7 @@ PostgreSQL indexing, and AWS infrastructure.</p>
   <ul>
     <li>Outcome: 3.2x interview conversion rate</li>
     <li>Duration: 14-week production build track</li>
+    <li>Projects: 3 Deployed SaaS Production Systems</li>
     <li>Rating: 4.9 / 5.0 mentor reviewed</li>
   </ul>
   <h2>Syllabus Modules</h2>
@@ -209,6 +238,9 @@ PostgreSQL indexing, and AWS infrastructure.</p>
     title: 'UX Strategy & Product Design',
     track: 'Product Design',
     badge: 'Studio Track',
+    level: 'Beginner to Pro',
+    projects: '3 Portfolio Decks',
+    format: 'Studio Critiques',
     stat1Val: '94%',
     stat1Lbl: 'Placement',
     stat2Val: '10 Wks',
@@ -221,7 +253,9 @@ PostgreSQL indexing, and AWS infrastructure.</p>
     pct: 90,
     url: 'internify.com/courses/ux-strategy',
     bg: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1200&q=80',
-    tagline: 'Craft enterprise Figma design systems, usability research studies, and portfolio-ready case decks.',
+    summary: 'Craft enterprise Figma token design systems, usability research studies, and executive portfolio case decks.',
+    modules: ['User Discovery', 'Figma Design Systems', 'Interactive Prototypes'],
+    tagline: 'Direct design critique from Staff Designers',
     menu: ['FIGMA', 'SYSTEMS', 'RESEARCH'],
     activeMenu: 'FIGMA',
     html: `<course id="ux-strategy" track="Product Design">
@@ -233,6 +267,7 @@ executive-ready portfolio storytelling.</p>
   <ul>
     <li>Placement: 94% portfolio review pass rate</li>
     <li>Duration: 10 weeks with 1-on-1 design critiques</li>
+    <li>Projects: 3 Hiring-Ready Case Study Decks</li>
     <li>Rating: 4.9 / 5.0 rating</li>
   </ul>
   <h2>Syllabus Modules</h2>
@@ -329,8 +364,8 @@ export default function DistillComparisonSection({ onCourseClick, children }) {
     resize();
     window.addEventListener('resize', resize);
 
-    // Initial offset so first course card crosses the 25% scanner line while remaining readable
-    stateRef.current.off = (W * 0.25) - (0.28 * (cw || 600));
+    // Initial offset so first course card crosses the 25% scanner line moving left-to-right
+    stateRef.current.off = (W * 0.25) - (0.35 * (cw || 600));
 
     const handlePointerEnter = () => { stateRef.current.isHovered = true; };
     const handlePointerLeave = () => { stateRef.current.isHovered = false; };
@@ -391,7 +426,8 @@ export default function DistillComparisonSection({ onCourseClick, children }) {
       const t = now / 1000;
       const s = stateRef.current;
 
-      const autoSpeed = prefersReducedMotion ? 0 : (-0.075 * W);
+      // Left-to-right flow: scraped <course> HTML enters on the left, crosses the 25% scanner, and emerges as a full card on the right
+      const autoSpeed = prefersReducedMotion ? 0 : (0.075 * W);
       const targetHover = s.isHovered ? 1 : 0;
       s.hover += (targetHover - s.hover) * (1 - Math.exp(-4 * dt));
       const targetSpeed = autoSpeed * (1 - 0.65 * s.hover);
@@ -417,7 +453,7 @@ export default function DistillComparisonSection({ onCourseClick, children }) {
         codeEl.style.transform = `translate3d(${x}px, 0, 0)`;
 
         if (cut > 0 && cut < cw) {
-          activeCrossing = { card, cut, progress: cut / cw, index: i };
+          activeCrossing = { card, cut, progress: 1 - (cut / cw), index: i };
         }
 
         if (cut > 0) {
@@ -650,30 +686,68 @@ export default function DistillComparisonSection({ onCourseClick, children }) {
 
               {/* Course Content */}
               <div className="distill-mentor-bottom">
-                <div>
-                  <span className="distill-course-track">{card.track}</span>
+                <div className="distill-course-top-block">
+                  <div className="distill-course-head">
+                    <span className="distill-course-track">{card.track}</span>
+                    {card.level && <span className="distill-course-level">{card.level}</span>}
+                  </div>
                   <h3 className="distill-course-title">{card.title}</h3>
+                  {card.summary && (
+                    <p className="distill-course-summary">{card.summary}</p>
+                  )}
                 </div>
 
-                <div className="stats-group">
-                  <div className="stat-box">
-                    <span className="stat-val">{card.stat1Val}</span>
-                    <span className="stat-lbl">{card.stat1Lbl}</span>
+                {card.modules && card.modules.length > 0 && (
+                  <div className="distill-course-modules">
+                    {card.modules.map((mod, idx) => (
+                      <span key={idx} className="distill-course-module-pill">
+                        <span className="distill-module-check">✓</span> {mod}
+                      </span>
+                    ))}
                   </div>
-                  <div className="stats-divider"></div>
-                  <div className="stat-box">
-                    <span className="stat-val">{card.stat2Val}</span>
-                    <span className="stat-lbl">{card.stat2Lbl}</span>
-                  </div>
-                  <div className="stats-divider"></div>
-                  <div className="stat-box">
-                    <span className="stat-val">{card.stat3Val}</span>
-                    <span className="stat-lbl">{card.stat3Lbl}</span>
-                  </div>
-                </div>
+                )}
 
-                <div className="home-tagline">
-                  {card.tagline}
+                {(card.projects || card.format) && (
+                  <div className="distill-course-meta-row">
+                    {card.projects && (
+                      <span className="distill-course-meta-item">
+                        <span className="material-symbols-outlined">stacks</span>
+                        {card.projects}
+                      </span>
+                    )}
+                    {card.format && (
+                      <span className="distill-course-meta-item">
+                        <span className="material-symbols-outlined">groups</span>
+                        {card.format}
+                      </span>
+                    )}
+                  </div>
+                )}
+
+                <div className="distill-course-bottom-block">
+                  <div className="stats-group">
+                    <div className="stat-box">
+                      <span className="stat-val">{card.stat1Val}</span>
+                      <span className="stat-lbl">{card.stat1Lbl}</span>
+                    </div>
+                    <div className="stats-divider"></div>
+                    <div className="stat-box">
+                      <span className="stat-val">{card.stat2Val}</span>
+                      <span className="stat-lbl">{card.stat2Lbl}</span>
+                    </div>
+                    <div className="stats-divider"></div>
+                    <div className="stat-box">
+                      <span className="stat-val">{card.stat3Val}</span>
+                      <span className="stat-lbl">{card.stat3Lbl}</span>
+                    </div>
+                  </div>
+
+                  <div className="distill-course-footer">
+                    <div className="home-tagline">{card.tagline}</div>
+                    <span className="distill-course-cta">
+                      Explore <span className="material-symbols-outlined">arrow_forward</span>
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
