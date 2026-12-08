@@ -83,6 +83,7 @@ function ExplorePage() {
   const [isLoadingExplore, setIsLoadingExplore] = useState(false)
   const initialQuery = searchParams.get('q') || ''
   const initialTab = searchParams.get('tab') || 'mentors'
+  const initialFilter = searchParams.get('filter') || ''
 
   useEffect(() => {
     const fetchExploreData = async () => {
@@ -143,6 +144,7 @@ function ExplorePage() {
       renderStars={renderStars}
       initialQuery={initialQuery}
       initialTab={initialTab}
+      initialFilter={initialFilter}
       onMentorClick={handleMentorClick}
       isLoading={isLoadingExplore}
     />

@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Distill — Built for people. Read by machines.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    /* ════════════════════════════════════════
+       TOKENS & STYLES
+       ════════════════════════════════════════ */
+    :root {
+      --bg: #EEF0F2;
+      --ink: #0F1115;
+      --body: #2A2E35;
+      --muted: #8B9098;
+      --code: #7A7F88;
+      --comment: #B3B8BF;
+      --hot: #2563EB;
+      --hot-soft: #DBEAFE;
+
+      --cw: 46vw;
+      --ch: 52vh;
+      --gap: 4.75vw;
+      --top: 40.2vh;
+
+      --sans: "Inter", system-ui, -apple-system, sans-serif;
+      --serif: "Newsreader", Georgia, serif;
+      --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    }
+
+    @media (max-width: 767px) {
+      :root {
+        --cw: 84vw;
+        --ch: 54vw;
+        --gap: 7vw;
+        --top: 54svh;
+      }
+    }
+
+    @media (max-width: 767px) and (max-height: 700px) {
+      :root {
+        --top: 58svh;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      overflow-y: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      background: var(--bg);
+    }
+
+    /* ════════════════════════════════════════
+       NAVBAR
+       ════════════════════════════════════════ */
+    .nav {
+      height: 56px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 56px;
+      position: relative;
+      z-index: 40;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-logo {
+      width: 19px;
+      height: 23px;
+      color: var(--ink);
+    }
+
+    .brand-name {
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 23px;
+      letter-spacing: -0.035em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 38px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--sans);
+      font-weight: 500;
+      font-size: 13px;
+      color: var(--body);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-links a svg {
+      opacity: 0.7;
+    }
+
+    .nav-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-family: var(--sans);
+      font-weight: 500;
+      font-size: 12.5px;
+    }
+
+    .nav-right a.sign-in {
+      color: var(--body);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav-right a.sign-in:hover {
+      color: var(--ink);
+    }
+
+    .pill-trial {
+      height: 32px;
+      padding: 0 17px;
+      border-radius: 9999px;
+      border: 1px solid #C4C9CF;
+      background: rgba(255, 255, 255, 0.35);
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pill-trial:hover {
+      background: rgba(255, 255, 255, 0.7);
+      border-color: #9DA3AC;
+    }
+
+    .pill-demo {
+      height: 32px;
+      padding: 0 17px;
+      border-radius: 9999px;
+      background: var(--hot);
+      color: #ffffff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .pill-demo:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* ════════════════════════════════════════
+       HERO COPY
+       ════════════════════════════════════════ */
+    .hero-copy {
+      display: grid;
+      grid-template-columns: 1fr 34vw;
+      gap: 4vw;
+      padding: 30px 8.9vw 0;
+      position: relative;
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    .hero-copy a, .hero-copy button {
+      pointer-events: auto;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-weight: 500;
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--body);
+      margin-bottom: 14px;
+    }
+
+    .headline {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(30px, 3vw, 58px);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .headline em {
+      font-style: italic;
+    }
+
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .lead-paragraph {
+      font-family: var(--sans);
+      font-weight: 400;
+      font-size: clamp(14px, 1.05vw, 19px);
+      line-height: 1.55;
+      color: var(--body);
+      max-width: 34vw;
+      margin-bottom: 20px;
+    }
+
+    .btn-explore {
+      height: 40px;
+      padding: 0 22px;
+      border-radius: 9999px;
+      background: var(--hot);
+      color: #ffffff;
+      font-family: var(--sans);
+      font-weight: 500;
+      font-size: 13px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s ease;
+    }
+
+    .btn-explore:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+    }
+
+    /* ════════════════════════════════════════
+       THE CONVEYOR BELT & SCANNER
+       ════════════════════════════════════════ */
+    .belt-wrap {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      top: calc(var(--top) - 70px);
+      height: calc(var(--ch) + 140px);
+      cursor: grab;
+      touch-action: pan-y;
+      z-index: 20;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .belt-wrap.is-dragging {
+      cursor: grabbing;
+    }
+
+    /* Three stacked layers */
+    .layer-codes {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      mask-image: linear-gradient(90deg, transparent 0, #000 24vw);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24vw);
+      z-index: 1;
+    }
+
+    .layer-cards {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    canvas.layer-fx {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Scanner line at screen center */
+    .scan {
+      position: absolute;
+      left: 50%;
+      top: calc(var(--top) - 14px);
+      height: calc(var(--ch) + 40px);
+      width: 0;
+      z-index: 25;
+      pointer-events: none;
+    }
+
+    .scan-core {
+      position: absolute;
+      left: -2px;
+      top: 0;
+      width: 4px;
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(to bottom, #60A5FA 0%, #2563EB 12%, #2563EB 88%, #60A5FA 100%);
+      box-shadow: 0 0 10px 2px rgba(37, 99, 235, 0.85), 0 0 34px 10px rgba(59, 130, 246, 0.45);
+    }
+
+    .scan-halo {
+      position: absolute;
+      left: 0;
+      top: 4%;
+      height: 92%;
+      width: 42px;
+      background: linear-gradient(to right, rgba(59, 130, 246, 0.55), transparent);
+      filter: blur(6px);
+      pointer-events: none;
+    }
+
+    /* Counter badge above scanner line */
+    .badge {
+      position: absolute;
+      left: 50%;
+      top: calc(var(--top) - 60px);
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      z-index: 35;
+      pointer-events: none;
+    }
+
+    .badge-label {
+      font-family: var(--sans);
+      font-size: 11.5px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .badge-pill {
+      height: 26px;
+      border-radius: 9999px;
+      overflow: hidden;
+      box-shadow: 0 0 18px rgba(37,99,235,.35);
+      font-family: var(--mono);
+      font-weight: 500;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+    }
+
+    .badge-num {
+      background: var(--hot);
+      color: #ffffff;
+      padding: 0 11px 0 13px;
+      min-width: 8.2ch;
+      text-align: right;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge-pct {
+      background: var(--hot-soft);
+      color: #D9430F;
+      font-size: 11px;
+      padding: 0 12px 0 10px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    /* ════════════════════════════════════════
+       CARDS & CODE BLOCKS
+       ════════════════════════════════════════ */
+    .card-item, .code-item {
+      position: absolute;
+      top: 70px;
+      left: 0;
+      width: var(--cw);
+      height: var(--ch);
+      will-change: transform, clip-path;
+      user-select: none;
+    }
+
+    .card-item {
+      border-radius: 1.6vw;
+      overflow: hidden;
+      color: #ffffff;
+      font-family: var(--sans);
+      container-type: inline-size;
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Shared card header */
+    .k-nav {
+      position: absolute;
+      top: 4cqw;
+      left: 4.4cqw;
+      right: 4.4cqw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .k-logo-group {
+      display: flex;
+      align-items: center;
+      gap: 1.3cqw;
+    }
+
+    .k-logo-svg {
+      width: 5.4cqw;
+      height: 4.2cqw;
+      stroke: currentColor;
+      stroke-width: 3.2;
+      fill: none;
+    }
+
+    .k-logo-text {
+      font-family: var(--sans);
+      font-weight: 500;
+      font-size: 4.6cqw;
+      letter-spacing: -0.03em;
+    }
+
+    .k-menu {
+      display: flex;
+      align-items: center;
+      gap: 3.4cqw;
+      list-style: none;
+      font-family: var(--sans);
+      font-weight: 500;
+      font-size: 1.32cqw;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .k-menu .pill-active {
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      padding: 0.7cqw 1.6cqw;
+      border-radius: 9999px;
+      margin: -0.7cqw -1.6cqw;
+    }
+
+    /* Individual Card Styles */
+    /* Card 1: Home */
+    .card-home {
+      background-image: linear-gradient(to bottom, rgba(20,10,4,.25) 0%, transparent 30%, rgba(20,10,4,.55) 100%),
+        url("https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/0e201fcd-ffc0-46a0-bd06-faa07bf0e84b.webp");
+    }
+
+    .card-home .home-bottom {
+      position: absolute;
+      bottom: 4cqw;
+      left: 4.4cqw;
+      right: 4.4cqw;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .card-home .stats-group {
+      display: flex;
+      align-items: flex-end;
+      gap: 4cqw;
+    }
+
+    .card-home .stat-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-home .stat-val {
+      font-family: var(--sans);
+      font-weight: 300;
+      font-size: 9cqw;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+    }
+
+    .card-home .stat-lbl {
+      font-size: 1.9cqw;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 0.8cqw;
+    }
+
+    .card-home .stats-divider {
+      width: 1px;
+      height: 8cqw;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .card-home .home-tagline {
+      font-size: 2.2cqw;
+      width: 24cqw;
+      line-height: 1.35;
+      color: rgba(255, 255, 255, 0.9);
+      text-align: right;
+    }
+
+    /* Card 2: Price */
+    .card-price {
+      background: radial-gradient(120% 90% at 20% 110%, #FF6A1F 0%, #FF9A4A 35%, #F7C79A 62%, #EFD9C4 100%);
+      color: #2A1406;
+    }
+
+    .card-price .k-logo-svg { stroke: #2A1406; }
+    .card-price .k-menu .pill-active { border-color: rgba(42, 20, 6, 0.4); }
+
+    .card-price .price-val {
+      position: absolute;
+      top: 38%;
+      left: 4.4cqw;
+      font-family: var(--sans);
+      font-weight: 300;
+      font-size: 13cqw;
+      letter-spacing: -0.05em;
+      line-height: 1;
+    }
+
+    .card-price .price-val sup {
+      font-size: 0.4em;
+      vertical-align: 0.7em;
+    }
+
+    .card-price .price-sub {
+      position: absolute;
+      top: 62%;
+      left: 4.4cqw;
+      font-family: var(--mono);
+      font-size: 1.6cqw;
+      opacity: 0.75;
+      letter-spacing: 0.08em;
+    }
+
+    .card-price .price-plans {
+      position: absolute;
+      right: 4.4cqw;
+      top: 36%;
+      width: 36cqw;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-price .plan-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 1.4cqw 0;
+      border-top: 1px solid rgba(42, 20, 6, 0.25);
+      font-size: 1.8cqw;
+      font-weight: 500;
+    }
+
+    .card-price .btn-pilot {
+      position: absolute;
+      bottom: 4cqw;
+      left: 4.4cqw;
+      background: #2A1406;
+      color: #F7E6D6;
+      border-radius: 9999px;
+      padding: 1.2cqw 2.8cqw;
+      font-size: 1.6cqw;
+      font-weight: 500;
+      border: none;
+    }
+
+    /* Card 3: Case */
+    .card-case {
+      background: #190E08;
+    }
+
+    .card-case .case-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url("https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/2bebad68-8177-446a-9550-d64074166364.webp");
+      background-size: cover;
+      background-position: center;
+      filter: blur(1.4cqw) saturate(1.1);
+      transform: scale(1.12);
+      opacity: 0.7;
+    }
+
+    .card-case .case-veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(25,14,8,.15), rgba(25,14,8,.55));
+    }
+
+    .card-case .case-kicker {
+      position: absolute;
+      top: 17%;
+      left: 4.4cqw;
+      font-family: var(--mono);
+      font-size: 1.4cqw;
+      letter-spacing: 0.1em;
+      opacity: 0.85;
+    }
+
+    .card-case .case-title {
+      position: absolute;
+      top: 24%;
+      left: 4.4cqw;
+      width: 56cqw;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 4.6cqw;
+      line-height: 1.15;
+    }
+
+    .card-case .case-stats {
+      position: absolute;
+      bottom: 4cqw;
+      left: 4.4cqw;
+      right: 4.4cqw;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3cqw;
+    }
+
+    .card-case .c-stat {
+      border-top: 1px solid rgba(255, 255, 255, 0.35);
+      padding-top: 1.2cqw;
+    }
+
+    .card-case .c-num {
+      font-size: 6cqw;
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: 0.6cqw;
+    }
+
+    .card-case .c-lbl {
+      font-size: 1.6cqw;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    /* Card 4: Vision */
+    .card-vision {
+      background: #1B1311;
+    }
+
+    .card-vision .vision-tiles {
+      position: absolute;
+      top: 21%;
+      left: 4.4cqw;
+      right: 4.4cqw;
+      height: 46%;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.2fr;
+      gap: 2cqw;
+    }
+
+    .card-vision .vtile {
+      border-radius: 1.4cqw;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .card-vision .vtile-1 {
+      background-image: url("https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/e80ba08d-d7b6-4b27-b0cd-8d0ad09c788c.webp");
+    }
+
+    .card-vision .vtile-2 {
+      background-image: url("https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/62b0d7c1-3eb7-44bd-9b19-57b975fb250f.webp");
+    }
+
+    .card-vision .vision-quote {
+      font-family: var(--serif);
+      font-size: 3.4cqw;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      padding-left: 1cqw;
+    }
+
+    .card-vision .vision-quote em {
+      opacity: 0.75;
+      font-style: italic;
+    }
+
+    .card-vision .vision-footer {
+      position: absolute;
+      bottom: 4cqw;
+      left: 4.4cqw;
+      right: 4.4cqw;
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.6cqw;
+      opacity: 0.7;
+    }
+
+    /* Card 5: Alloy */
+    .card-alloy {
+      background: #140C08;
+    }
+
+    .card-alloy .alloy-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url("https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/156ff74d-ee37-4443-8f3a-11ae2095ed4c.webp");
+      background-size: cover;
+      background-position: center;
+      filter: blur(0.6cqw);
+      transform: scale(1.06);
+      opacity: 0.75;
+    }
+
+    .card-alloy .alloy-title-group {
+      position: absolute;
+      bottom: 4.4cqw;
+      left: 4.4cqw;
+      font-family: var(--serif);
+      font-size: 7.4cqw;
+      line-height: 0.98;
+    }
+
+    .card-alloy .alloy-title-group em {
+      font-style: italic;
+    }
+
+    .card-alloy .alloy-specs {
+      position: absolute;
+      bottom: 4.4cqw;
+      right: 4.4cqw;
+      width: 30cqw;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-alloy .spec-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 1.2cqw 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 1.7cqw;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Card 6: Journal */
+    .card-journal {
+      background: #E9ECF1;
+      color: #121A2A;
+    }
+
+    .card-journal .k-logo-svg { stroke: #121A2A; }
+    .card-journal .k-menu { color: #121A2A; opacity: 0.7; }
+    .card-journal .k-menu .pill-active { border-color: rgba(18, 26, 42, 0.4); }
+
+    .card-journal .journal-header {
+      position: absolute;
+      top: 16%;
+      left: 4.4cqw;
+      font-family: var(--serif);
+      font-size: 5.6cqw;
+      line-height: 1.1;
+    }
+
+    .card-journal .journal-header em {
+      color: #46618E;
+      font-style: italic;
+      font-size: 0.8em;
+      margin-left: 1cqw;
+    }
+
+    .card-journal .journal-posts {
+      position: absolute;
+      top: 36%;
+      left: 4.4cqw;
+      right: 4.4cqw;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr;
+      gap: 2cqw;
+    }
+
+    .card-journal .j-thumb {
+      aspect-ratio: 4 / 3;
+      border-radius: 1.2cqw;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      margin-bottom: 1.4cqw;
+    }
+
+    .card-journal .t1 { background-image: url("https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/7b6ad638-89ec-4dec-be74-d36fbff3ea53.webp"); }
+    .card-journal .t2 { background-image: url("https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/62b0d7c1-3eb7-44bd-9b19-57b975fb250f.webp"); }
+    .card-journal .t3 { background-image: url("https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/0e201fcd-ffc0-46a0-bd06-faa07bf0e84b.webp"); }
+
+    .card-journal .j-kicker {
+      font-family: var(--mono);
+      font-size: 1.2cqw;
+      color: #6A7891;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.6cqw;
+    }
+
+    .card-journal .j-title {
+      font-size: 1.8cqw;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    /* ════════════════════════════════════════
+       TWIN CODE BLOCKS
+       ════════════════════════════════════════ */
+    .code-item {
+      overflow: hidden;
+      container-type: inline-size;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .code-html {
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--code);
+      font-family: var(--mono);
+      font-weight: 400;
+      font-size: 1.56cqw;
+      line-height: 1.39;
+      white-space: pre;
+    }
+
+    .code-meta {
+      position: absolute;
+      left: 51%;
+      top: 0;
+      color: var(--comment);
+      font-family: var(--mono);
+      font-weight: 400;
+      font-size: 1.56cqw;
+      line-height: 1.39;
+      white-space: pre;
+    }
+
+    /* ════════════════════════════════════════
+       MOBILE & REDUCED MOTION
+       ════════════════════════════════════════ */
+    @media (max-width: 767px) {
+      .nav {
+        padding: 0 16px;
+      }
+      .nav-links, .sign-in, .pill-trial {
+        display: none !important;
+      }
+      .pill-demo {
+        height: 30px;
+        padding: 0 13px;
+        font-size: 12px;
+      }
+      .hero-copy {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 18px 20px 0;
+      }
+      .headline {
+        font-size: 34px;
+      }
+      .lead-paragraph {
+        font-size: 14px;
+        max-width: none;
+      }
+      .btn-explore {
+        margin-top: 14px;
+      }
+      .layer-codes {
+        mask-image: linear-gradient(90deg, transparent 0, #000 30vw);
+        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30vw);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <!-- Top Navigation -->
+    <header class="nav">
+      <a href="#" class="brand">
+        <svg class="brand-logo" viewBox="0 0 19 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.5 0C9.5 0 0 11.5 0 16.5C0 20.0899 4.25329 23 9.5 23C14.7467 23 19 20.0899 19 16.5C19 11.5 9.5 0 9.5 0Z" fill="currentColor"/>
+          <path d="M6 15.5C6 13.5 7.5 11.5 9.5 10" stroke="#EEF0F2" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Distill</span>
+      </a>
+
+      <ul class="nav-links">
+        <li>
+          <a href="#product">
+            <span>Product</span>
+            <svg width="8" height="5" viewBox="0 0 8 5" fill="none"><path d="M1 1L4 4L7 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="#use-cases">
+            <span>Use cases</span>
+            <svg width="8" height="5" viewBox="0 0 8 5" fill="none"><path d="M1 1L4 4L7 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="#resources">
+            <span>Resources</span>
+            <svg width="8" height="5" viewBox="0 0 8 5" fill="none"><path d="M1 1L4 4L7 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <a href="#signin" class="sign-in">Sign in</a>
+        <a href="#trial" class="pill-trial">Start a free trial</a>
+        <a href="#demo" class="pill-demo">Book a demo</a>
+      </div>
+    </header>
+
+    <!-- Hero Copy -->
+    <main class="hero-copy">
+      <div class="left-col">
+        <p class="eyebrow">AI READABILITY</p>
+        <h1 class="headline">
+          Built for people.<br>
+          <em>Read by machines.</em>
+        </h1>
+      </div>
+      <div class="right-col">
+        <p class="lead-paragraph">
+          Distill detects AI agents at the edge and serves them a clean, token‑light version of every page, without changing a pixel of what people see.
+        </p>
+        <a href="#explore" class="btn-explore">Explore Distill</a>
+      </div>
+    </main>
+
+    <!-- The Conveyor Belt Stage -->
+    <div class="belt-wrap" id="beltWrap">
+      <!-- Layer 1: Code Behind (revealed by scanner) -->
+      <div class="layer-codes" id="layerCodes"></div>
+
+      <!-- Layer 2: The Real Website Cards -->
+      <div class="layer-cards" id="layerCards"></div>
+
+      <!-- Layer 3: 2D Particle Canvas FX -->
+      <canvas class="layer-fx" id="fxCanvas"></canvas>
+
+      <!-- Center Scanner Line -->
+      <div class="scan" id="scanLine">
+        <div class="scan-core"></div>
+        <div class="scan-halo"></div>
+      </div>
+
+      <!-- Live Token Reduction Counter Badge -->
+      <div class="badge" id="counterBadge">
+        <span class="badge-label">Token reduction</span>
+        <div class="badge-pill">
+          <div class="badge-num" id="badgeNum">−64,271</div>
+          <div class="badge-pct" id="badgePct">91% less</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ════════════════════════════════════════
+    // CARD DATA DEFINITIONS
+    // ════════════════════════════════════════
+    const CARDS = [
+      {
+        id: 'home',
+        original: 70411,
+        distilled: 6140,
+        saved: 64271,
+        pct: 91,
+        url: 'kessler.co/',
+        html: `<h1>Kessler — Advanced materials</h1>
+<p>Advanced materials for a stronger
+tomorrow. Ceramic-matrix alloys made
+with desert sand and solar heat.</p>
+<h2>At a glance</h2>
+<ul>
+  <li>Strength: 200x steel by weight</li>
+  <li>Emissions: 87% lower</li>
+  <li>Plants: Nevada, Atacama, Oman</li>
+  <li>Founded: 2019</li>
+</ul>
+<h2>Products</h2>
+<ul>
+  <li>K-Alloy 7 — structural</li>
+  <li>Basalt fibre — tensile</li>
+  <li>Ceramic matrix — thermal</li>
+</ul>
+<a href="/demo">Book a demo</a>`,
+        renderCard: () => `
+          <div class="card-item card-home">
+            <div class="k-nav">
+              <div class="k-logo-group">
+                <svg class="k-logo-svg" viewBox="0 0 54 42"><polygon points="2 40 27 3 52 40 2 40"/><polygon points="16 40 34 14 52 40 16 40"/></svg>
+                <span class="k-logo-text">Kessler</span>
+              </div>
+              <ul class="k-menu">
+                <li>Products</li>
+                <li>Impact</li>
+                <li>About</li>
+              </ul>
+            </div>
+            <div class="home-bottom">
+              <div class="stats-group">
+                <div class="stat-box">
+                  <span class="stat-val">200x</span>
+                  <span class="stat-lbl">stronger</span>
+                </div>
+                <div class="stats-divider"></div>
+                <div class="stat-box">
+                  <span class="stat-val">87%</span>
+                  <span class="stat-lbl">lower emissions</span>
+                </div>
+              </div>
+              <div class="home-tagline">
+                Advanced materials for a stronger tomorrow.
+              </div>
+            </div>
+          </div>`
+      },
+      {
+        id: 'price',
+        original: 41208,
+        distilled: 4960,
+        saved: 36248,
+        pct: 88,
+        url: 'kessler.co/pricing',
+        html: `<h1>Kessler — Pricing</h1>
+<p>Three plans for every scale of
+production. Start small, scale to
+full foundry output.</p>
+<h2>Pilot — $299 / mo</h2>
+<ul>
+  <li>Sample batches: 4 / mo</li>
+  <li>Alloy grades: 2</li>
+  <li>Support: email</li>
+</ul>
+<h2>Industrial — $2,400 / mo</h2>
+<ul>
+  <li>Tonnage: up to 40 t / mo</li>
+  <li>Alloy grades: all</li>
+  <li>Certification: ISO 9001</li>
+  <li>Support: dedicated engineer</li>
+</ul>`,
+        renderCard: () => `
+          <div class="card-item card-price">
+            <div class="k-nav">
+              <div class="k-logo-group">
+                <svg class="k-logo-svg" viewBox="0 0 54 42"><polygon points="2 40 27 3 52 40 2 40"/><polygon points="16 40 34 14 52 40 16 40"/></svg>
+                <span class="k-logo-text">Kessler</span>
+              </div>
+              <ul class="k-menu">
+                <li>Products</li>
+                <li><span class="pill-active">Pricing</span></li>
+                <li>Contact</li>
+              </ul>
+            </div>
+            <div class="price-val"><sup>$</sup>2,400</div>
+            <div class="price-sub">PER MONTH · INDUSTRIAL</div>
+            <div class="price-plans">
+              <div class="plan-row"><span>Pilot</span><span>$299</span></div>
+              <div class="plan-row"><span>Industrial</span><span>$2,400</span></div>
+              <div class="plan-row"><span>Foundry</span><span>Custom</span></div>
+            </div>
+            <button class="btn-pilot">Start a pilot</button>
+          </div>`
+      },
+      {
+        id: 'case',
+        original: 98432,
+        distilled: 6300,
+        saved: 92132,
+        pct: 94,
+        url: 'kessler.co/cases/atlas-rail',
+        html: `<h1>Case study: Atlas Rail</h1>
+<p>How Atlas Rail cut track weight by
+a third in eighteen months.</p>
+<h2>The challenge</h2>
+<p>1,200 km of desert line, rails
+warping above 50 °C every summer.</p>
+<h2>The result</h2>
+<ul>
+  <li>34% lighter track sections</li>
+  <li>3.4x longer service life</li>
+  <li>0 unplanned closures in 2025</li>
+</ul>
+<p>"We stopped losing summers."
+— Head of Infrastructure</p>`,
+        renderCard: () => `
+          <div class="card-item card-case">
+            <div class="case-bg"></div>
+            <div class="case-veil"></div>
+            <div class="k-nav">
+              <div class="k-logo-group">
+                <svg class="k-logo-svg" viewBox="0 0 54 42"><polygon points="2 40 27 3 52 40 2 40"/><polygon points="16 40 34 14 52 40 16 40"/></svg>
+                <span class="k-logo-text">Kessler</span>
+              </div>
+              <ul class="k-menu">
+                <li>Products</li>
+                <li>Impact</li>
+                <li>About</li>
+              </ul>
+            </div>
+            <div class="case-kicker">CASE STUDY · ATLAS RAIL</div>
+            <div class="case-title">How Atlas Rail cut track weight by a third in eighteen months</div>
+            <div class="case-stats">
+              <div class="c-stat"><div class="c-num">34%</div><div class="c-lbl">lighter track</div></div>
+              <div class="c-stat"><div class="c-num">3.4x</div><div class="c-lbl">service life</div></div>
+              <div class="c-stat"><div class="c-num">0</div><div class="c-lbl">unplanned closures</div></div>
+            </div>
+          </div>`
+      },
+      {
+        id: 'vision',
+        original: 55870,
+        distilled: 8215,
+        saved: 47655,
+        pct: 85,
+        url: 'kessler.co/vision',
+        html: `<article>
+  <h1>The Kessler vision</h1>
+  <p>Materials that outlast the people
+who made them.</p>
+  <p>We build where the sun is
+strongest and the sand is free:
+three plants, one closed loop.</p>
+  <h2>Principles</h2>
+  <ol>
+    <li>Heat from the sun, not gas</li>
+    <li>Sand in, scrap back in</li>
+    <li>Publish every number</li>
+  </ol>
+</article>`,
+        renderCard: () => `
+          <div class="card-item card-vision">
+            <div class="k-nav">
+              <div class="k-logo-group">
+                <svg class="k-logo-svg" viewBox="0 0 54 42"><polygon points="2 40 27 3 52 40 2 40"/><polygon points="16 40 34 14 52 40 16 40"/></svg>
+                <span class="k-logo-text">Kessler</span>
+              </div>
+              <ul class="k-menu">
+                <li>Products</li>
+                <li><span class="pill-active">Vision</span></li>
+                <li>About</li>
+              </ul>
+            </div>
+            <div class="vision-tiles">
+              <div class="vtile vtile-1"></div>
+              <div class="vtile vtile-2"></div>
+              <div class="vision-quote">The Kessler vision: <em>materials that outlast the people who made them.</em></div>
+            </div>
+            <div class="vision-footer">
+              <span>How Kessler pours alloy / at the edge of the desert</span>
+              <span>Manifesto · 6 min</span>
+            </div>
+          </div>`
+      },
+      {
+        id: 'alloy',
+        original: 63904,
+        distilled: 5512,
+        saved: 58392,
+        pct: 91,
+        url: 'kessler.co/products/k-alloy-7',
+        html: `<h1>K-Alloy 7</h1>
+<p>The carbon-negative alloy.</p>
+<h2>Specification</h2>
+<ul>
+  <li>Tensile strength: 1,940 MPa</li>
+  <li>Density: 2.9 g/cm³</li>
+  <li>Max service temp: 1,150 °C</li>
+  <li>CO₂: −0.4 kg per kg made</li>
+</ul>
+<h2>Uses</h2>
+<ul>
+  <li>Rail, bridges, turbine housings</li>
+</ul>
+<a href="/k-alloy-7.pdf">Datasheet</a>`,
+        renderCard: () => `
+          <div class="card-item card-alloy">
+            <div class="alloy-bg"></div>
+            <div class="k-nav">
+              <div class="k-logo-group">
+                <svg class="k-logo-svg" viewBox="0 0 54 42"><polygon points="2 40 27 3 52 40 2 40"/><polygon points="16 40 34 14 52 40 16 40"/></svg>
+                <span class="k-logo-text">Kessler</span>
+              </div>
+              <ul class="k-menu">
+                <li>Products</li>
+                <li>Impact</li>
+                <li>About</li>
+              </ul>
+            </div>
+            <div class="alloy-title-group">The carbon-negative<br><em>alloy.</em></div>
+            <div class="alloy-specs">
+              <div class="spec-row"><span>Product</span><span>K-Alloy 7</span></div>
+              <div class="spec-row"><span>Tensile</span><span>1,940 MPa</span></div>
+              <div class="spec-row"><span>Datasheet</span><span>PDF ↗</span></div>
+            </div>
+          </div>`
+      },
+      {
+        id: 'journal',
+        original: 47316,
+        distilled: 7602,
+        saved: 39714,
+        pct: 84,
+        url: 'kessler.co/journal',
+        html: `<h1>Kessler Journal</h1>
+<p>Field notes from the flats.</p>
+<article>
+  <h2>Mining nothing but light</h2>
+  <time>2026-03-14</time>
+</article>
+<article>
+  <h2>Atacama, year one</h2>
+  <time>2026-02-02</time>
+</article>
+<article>
+  <h2>Why we melt sand at noon</h2>
+  <time>2026-01-09</time>
+</article>`,
+        renderCard: () => `
+          <div class="card-item card-journal">
+            <div class="k-nav">
+              <div class="k-logo-group">
+                <svg class="k-logo-svg" viewBox="0 0 54 42"><polygon points="2 40 27 3 52 40 2 40"/><polygon points="16 40 34 14 52 40 16 40"/></svg>
+                <span class="k-logo-text">Kessler</span>
+              </div>
+              <ul class="k-menu">
+                <li>Products</li>
+                <li><span class="pill-active">Journal</span></li>
+                <li>About</li>
+              </ul>
+            </div>
+            <div class="journal-header">Journal <em>field notes from the flats</em></div>
+            <div class="journal-posts">
+              <div class="j-post">
+                <div class="j-thumb t1"></div>
+                <div class="j-kicker">FIELD NOTES</div>
+                <div class="j-title">Mining nothing but light on the salt flats</div>
+              </div>
+              <div class="j-post">
+                <div class="j-thumb t2"></div>
+                <div class="j-kicker">PLANTS</div>
+                <div class="j-title">Atacama, year one</div>
+              </div>
+              <div class="j-post">
+                <div class="j-thumb t3"></div>
+                <div class="j-kicker">PROCESS</div>
+                <div class="j-title">Why we melt sand at noon</div>
+              </div>
+            </div>
+          </div>`
+      }
+    ];
+
+    // ════════════════════════════════════════
+    // DOM SETUP
+    // ════════════════════════════════════════
+    const layerCards = document.getElementById('layerCards');
+    const layerCodes = document.getElementById('layerCodes');
+    const beltWrap = document.getElementById('beltWrap');
+    const fxCanvas = document.getElementById('fxCanvas');
+    const ctx = fxCanvas.getContext('2d');
+    const badgeNum = document.getElementById('badgeNum');
+    const badgePct = document.getElementById('badgePct');
+
+    // Build DOM elements
+    CARDS.forEach((card, i) => {
+      // 1. Cards
+      const cardEl = document.createElement('div');
+      cardEl.innerHTML = card.renderCard().trim();
+      const cardChild = cardEl.firstElementChild;
+      layerCards.appendChild(cardChild);
+
+      // 2. Twin Code Blocks
+      const codeEl = document.createElement('div');
+      codeEl.className = 'code-item';
+      codeEl.innerHTML = `
+        <pre class="code-html">${card.html}</pre>
+        <pre class="code-meta">&lt;!-- distilled: ${card.distilled.toLocaleString('en-US')} tokens --&gt;
+&lt;!-- original: ${card.original.toLocaleString('en-US')} tokens --&gt;
+&lt;!-- ${card.url} --&gt;</pre>
+      `;
+      layerCodes.appendChild(codeEl);
+    });
+
+    const cardElements = Array.from(layerCards.children);
+    const codeElements = Array.from(layerCodes.children);
+
+    // ════════════════════════════════════════
+    // GEOMETRY & STATE
+    // ════════════════════════════════════════
+    let W = window.innerWidth;
+    let H = window.innerHeight;
+    let cw = 0;
+    let ch = 0;
+    let gap = 0;
+    let Lx = W / 2;
+    let span = 0;
+    let period = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    let off = 0;
+    let vel = 0;
+    let hover = 0;
+    let isHovered = false;
+    let isDragging = false;
+    let lastX = 0;
+    let lastT = 0;
+    let dragVel = 0;
+    let prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Sparks system
+    const sparks = [];
+    const PALETTE = ['#1D4ED8', '#2563EB', '#3B82F6', '#60A5FA', '#93C5FD', '#BFDBFE', '#EFF6FF'];
+
+    function hash(a, b, c) {
+      let h = (Math.imul(a, 374761393) + Math.imul(b, 668265263) + Math.imul(c, 2147483647)) | 0;
+      h = Math.imul(h ^ (h >>> 13), 1274126177) | 0;
+      return (((h ^ (h >>> 16)) >>> 0) / 4294967296);
+    }
+
+    function resize() {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      Lx = W / 2;
+
+      // Card dimensions from CSS container
+      const firstCard = cardElements[0];
+      const rect = firstCard.getBoundingClientRect();
+      cw = rect.width;
+      ch = rect.height;
+
+      // Gap calculation
+      gap = W > 767 ? (W * 0.0475) : (W * 0.07);
+      span = cw + gap;
+      period = span * CARDS.length;
+
+      // Canvas dimensions
+      const beltRect = beltWrap.getBoundingClientRect();
+      fxCanvas.width = beltRect.width * dpr;
+      fxCanvas.height = beltRect.height * dpr;
+      ctx.resetTransform && ctx.resetTransform();
+      ctx.scale(dpr, dpr);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    // Initial offset so first card is already about 12% past line
+    off = (W / 2) - (0.62 * cw);
+
+    // ════════════════════════════════════════
+    // INTERACTION LISTENERS
+    // ════════════════════════════════════════
+    beltWrap.addEventListener('pointerenter', () => { isHovered = true; });
+    beltWrap.addEventListener('pointerleave', () => { isHovered = false; });
+
+    beltWrap.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      beltWrap.classList.add('is-dragging');
+      beltWrap.setPointerCapture(e.pointerId);
+      lastX = e.clientX;
+      lastT = performance.now();
+      dragVel = 0;
+    });
+
+    beltWrap.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const now = performance.now();
+      const dt = Math.max(8, now - lastT);
+      const dx = e.clientX - lastX;
+      off += dx;
+
+      const instantVel = (dx / dt) * 1000;
+      dragVel = instantVel * 0.8 + dragVel * 0.2;
+
+      lastX = e.clientX;
+      lastT = now;
+    });
+
+    function endDrag(e) {
+      if (!isDragging) return;
+      isDragging = false;
+      beltWrap.classList.remove('is-dragging');
+      try { beltWrap.releasePointerCapture(e.pointerId); } catch(err) {}
+      vel = dragVel;
+    }
+
+    beltWrap.addEventListener('pointerup', endDrag);
+    beltWrap.addEventListener('pointercancel', endDrag);
+
+    // Horizontal wheel scrub
+    window.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+        e.preventDefault();
+        vel -= e.deltaX * 6;
+      }
+    }, { passive: false });
+
+    // ════════════════════════════════════════
+    // COUNTER STATE
+    // ════════════════════════════════════════
+    let currentTokenTarget = CARDS[0].saved;
+    let displayedTokens = CARDS[0].saved;
+    let currentCrossingIndex = -1;
+
+    // ════════════════════════════════════════
+    // MAIN LOOP
+    // ════════════════════════════════════════
+    let lastFrameTime = performance.now();
+
+    function render(now) {
+      const dt = Math.min((now - lastFrameTime) / 1000, 0.1);
+      lastFrameTime = now;
+      const t = now / 1000;
+
+      // Speed Calculation
+      const autoSpeed = prefersReducedMotion ? 0 : (-0.075 * W);
+      const targetHover = isHovered ? 1 : 0;
+      hover += (targetHover - hover) * (1 - Math.exp(-4 * dt));
+      const targetSpeed = autoSpeed * (1 - 0.65 * hover);
+
+      if (!isDragging) {
+        vel += (targetSpeed - vel) * (1 - Math.exp(-2.2 * dt));
+        off += vel * dt;
+      }
+
+      // Clear Canvas
+      ctx.clearRect(0, 0, fxCanvas.width / dpr, fxCanvas.height / dpr);
+
+      let activeCrossing = null;
+
+      // Update Cards and Twin Codes
+      CARDS.forEach((card, i) => {
+        const cardEl = cardElements[i];
+        const codeEl = codeElements[i];
+
+        // Card coordinate
+        const x = (((off + i * span + span) % period) + period) % period - span;
+        const cut = Math.min(Math.max(Lx - x, 0), cw);
+
+        cardEl.style.transform = `translate3d(${x}px, 0, 0)`;
+        codeEl.style.transform = `translate3d(${x}px, 0, 0)`;
+
+        if (cut > 0 && cut < cw) {
+          activeCrossing = { card, cut, progress: cut / cw, index: i };
+        }
+
+        // Apply clip paths & masks
+        if (cut > 0) {
+          cardEl.style.clipPath = `inset(0 0 0 ${cut}px round 0 1.6vw 1.6vw 0)`;
+          cardEl.style.maskImage = `linear-gradient(90deg, transparent ${cut}px, #000 ${cut + 26}px)`;
+          cardEl.style.webkitMaskImage = `linear-gradient(90deg, transparent ${cut}px, #000 ${cut + 26}px)`;
+
+          codeEl.style.visibility = 'visible';
+          codeEl.style.clipPath = `inset(0 ${cw - cut}px 0 0)`;
+        } else {
+          cardEl.style.clipPath = 'none';
+          cardEl.style.maskImage = 'none';
+          cardEl.style.webkitMaskImage = 'none';
+
+          codeEl.style.visibility = 'hidden';
+        }
+
+        // ════════════════════════════════════════
+        // DISSOLVE PARTICLES & HAZE (Canvas FX)
+        // ════════════════════════════════════════
+        if (cut > 0 && (x + cw) > Lx) {
+          drawCardFx(x, cw, ch, cut, i, t);
+        }
+      });
+
+      // Update Free Sparks
+      drawSparks(dt);
+
+      // Update Counter Badge
+      if (activeCrossing) {
+        if (currentCrossingIndex !== activeCrossing.index) {
+          currentCrossingIndex = activeCrossing.index;
+          badgePct.textContent = `${activeCrossing.card.pct}% less`;
+        }
+        currentTokenTarget = Math.round(activeCrossing.card.saved * activeCrossing.progress);
+      }
+      displayedTokens += (currentTokenTarget - displayedTokens) * (dt * 14);
+      badgeNum.textContent = `−${Math.max(0, Math.round(displayedTokens)).toLocaleString('en-US')}`;
+
+      requestAnimationFrame(render);
+    }
+
+    // ════════════════════════════════════════
+    // DISSOLVE FX IMPLEMENTATION
+    // ════════════════════════════════════════
+    function drawCardFx(x, cw, ch, cut, cardIndex, t) {
+      const topY = 70; // card top in belt
+      const R = 0.3 * cw;
+
+      // 1. Haze
+      const hazeWidth = Math.min(150, Math.max(0, (x + cw) - Lx));
+      if (hazeWidth > 0) {
+        const grad = ctx.createLinearGradient(Lx, 0, Lx + 150, 0);
+        grad.addColorStop(0, 'rgba(37, 99, 235, 0.45)');
+        grad.addColorStop(1, 'rgba(37, 99, 235, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(Lx, topY, hazeWidth, ch);
+      }
+
+      // 2. Dithered Particles in card coordinates
+      const startGx = Math.max(0, Math.floor(cut / 3));
+      const endGx = Math.min(Math.floor(cw / 3), Math.floor((cut + R) / 3));
+      const rows = Math.floor(ch / 3);
+
+      for (let gx = startGx; gx <= endGx; gx++) {
+        const sx = x + gx * 3;
+        const d = sx - Lx;
+        if (d < 0) continue;
+
+        const p = Math.pow(Math.max(0, 1 - (d / R)), 1.7);
+
+        for (let row = -5; row <= rows + 5; row++) {
+          const isInside = (row >= 0 && row <= rows);
+          const thresh = isInside ? (p * 0.92) : (p * 0.16 * (1 - Math.abs(row < 0 ? row : row - rows) / 5));
+
+          if (hash(gx, row, cardIndex) >= thresh) continue;
+
+          // Twinkle
+          if (!prefersReducedMotion && hash(gx, row, Math.floor(t * 9) + 97) < 0.22) continue;
+
+          const h2 = hash(row, gx, cardIndex + 31);
+          let color;
+          if (d <= 10) {
+            color = PALETTE[4 + Math.floor(h2 * 3)];
+          } else {
+            color = PALETTE[Math.min(6, Math.floor(h2 * h2 * 7))];
+          }
+
+          const size = 1.1 + h2 * 1.7;
+          const jx = prefersReducedMotion ? 0 : (hash(gx + 17, row, 1) - 0.5) * 1.6;
+          const jy = prefersReducedMotion ? 0 : (hash(row + 19, gx, 2) - 0.5) * 1.6;
+
+          ctx.fillStyle = color;
+          ctx.fillRect(sx + jx, topY + row * 3 + jy, size, size);
+        }
+      }
+
+      // 3. Free Sparks Spawning
+      if (!prefersReducedMotion) {
+        for (let s = 0; s < 3; s++) {
+          if (Math.random() < 0.70) {
+            sparks.push({
+              x: Lx + Math.random() * 30,
+              y: topY - 10 + Math.random() * (ch + 20),
+              vx: -30 + Math.random() * 70 + (vel * 0.6),
+              vy: (Math.random() - 0.5) * 50,
+              size: 0.8 + Math.random() * 1.8,
+              color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
+              life: 0.3 + Math.random() * 0.8,
+              maxLife: 1.1
+            });
+          }
+        }
+      }
+    }
+
+    function drawSparks(dt) {
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.life -= dt;
+        if (s.life <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        const alpha = Math.min(1, s.life * 2.2);
+
+        ctx.fillStyle = s.color;
+        ctx.globalAlpha = alpha;
+        ctx.fillRect(s.x, s.y, s.size, s.size);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    requestAnimationFrame(render);
+  </script>
+</body>
+</html>

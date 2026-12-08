@@ -738,9 +738,11 @@ function MentorLiveClassroom({ course, onBack, onNavigate }) {
       const tempMsgs = []
 
       // Instantly generate temporary UI for feedback
-      for (const file of files) {
+      const filesWithIds = files.map(file => ({ file, tempIdStr: Date.now().toString() + '-' + Math.random().toString(36).substring(2, 11) }))
+      for (const { file, tempIdStr } of filesWithIds) {
         const tempMsg = {
-          id: Date.now() + Math.random(),
+          id: tempIdStr,
+          tempId: tempIdStr,
           chat_id: Number(chatId),
           session_id: Number(activeSessionId),
           role: userRole === 'mentor' ? 'mentor' : 'learner',
@@ -761,7 +763,7 @@ function MentorLiveClassroom({ course, onBack, onNavigate }) {
       
       setMessages((prev) => [...prev, ...tempMsgs])
 
-      for (const file of files) {
+      for (const { file, tempIdStr } of filesWithIds) {
         console.log('📤 [Step 2] Uploading file to Storage:', file.name)
         const fileExt = file.name.split('.').pop()
         const fileName = `study-materials/${activeSessionId}/docs/${Date.now()}_${file.name.replace(/\s+/g, '_')}`
@@ -822,7 +824,8 @@ function MentorLiveClassroom({ course, onBack, onNavigate }) {
         const newMessage = {
           ...messagePayload,
           type: 'file',
-          id: Date.now() + Math.random(),
+          id: tempIdStr,
+          tempId: tempIdStr,
           from: userRole === 'mentor' ? 'mentor' : 'learner',
           fileName: file.name,
           fileSize: `${Math.round(file.size / 1024)} KB`,
@@ -882,14 +885,16 @@ function MentorLiveClassroom({ course, onBack, onNavigate }) {
       const tempMsgs = []
 
       // Instantly generate temporary UI for feedback
-      for (const file of files) {
+      const filesWithIds = files.map(file => ({ file, tempIdStr: Date.now().toString() + '-' + Math.random().toString(36).substring(2, 11) }))
+      for (const { file, tempIdStr } of filesWithIds) {
         let type = 'image'
         if (file.type && file.type.startsWith('video/')) type = 'video'
         
         const tempUrl = URL.createObjectURL(file)
 
         const tempMsg = {
-          id: Date.now() + Math.random(),
+          id: tempIdStr,
+          tempId: tempIdStr,
           chat_id: Number(chatId),
           session_id: Number(activeSessionId),
           role: userRole === 'mentor' ? 'mentor' : 'learner',
@@ -910,7 +915,7 @@ function MentorLiveClassroom({ course, onBack, onNavigate }) {
 
       setMessages((prev) => [...prev, ...tempMsgs])
 
-      for (const file of files) {
+      for (const { file, tempIdStr } of filesWithIds) {
         console.log('📤 [Step 2] Uploading image/video to Storage:', file.name)
         const fileName = `study-materials/${activeSessionId}/images/${Date.now()}_${file.name.replace(/\s+/g, '_')}`
 
@@ -969,7 +974,8 @@ function MentorLiveClassroom({ course, onBack, onNavigate }) {
         const newMessage = {
           ...messagePayload,
           type: type,
-          id: Date.now() + Math.random(),
+          id: tempIdStr,
+          tempId: tempIdStr,
           from: userRole === 'mentor' ? 'mentor' : 'learner',
           fileName: file.name,
           time: getCurrentTime(),

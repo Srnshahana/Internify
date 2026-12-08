@@ -157,27 +157,35 @@ function MyCourses({ onBack }) {
             <div
               key={course.id}
               className="premium-course-card"
-              onClick={() => navigate('/mentor-dashboard/course/' + (course.id || course.course_id || course.classroom_id))}
+              onClick={() => {
+                if (activeTab !== 'rejected') {
+                  navigate('/mentor-dashboard/course/' + (course.id || course.course_id || course.classroom_id))
+                }
+              }}
               style={{
                 background: 'white',
                 borderRadius: '24px',
                 overflow: 'hidden',
                 boxShadow: '0 10px 30px rgba(0, 0, 0, 0.04)',
                 border: '1px solid rgba(0, 0, 0, 0.05)',
-                cursor: 'pointer',
+                cursor: activeTab === 'rejected' ? 'not-allowed' : 'pointer',
                 transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
                 display: 'flex',
                 flexDirection: 'column'
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-8px)';
-                e.currentTarget.style.boxShadow = '0 20px 40px rgba(42, 126, 255, 0.1)';
-                e.currentTarget.style.borderColor = 'rgba(42, 126, 255, 0.2)';
+                if (activeTab !== 'rejected') {
+                  e.currentTarget.style.transform = 'translateY(-8px)';
+                  e.currentTarget.style.boxShadow = '0 20px 40px rgba(42, 126, 255, 0.1)';
+                  e.currentTarget.style.borderColor = 'rgba(42, 126, 255, 0.2)';
+                }
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.04)';
-                e.currentTarget.style.borderColor = 'rgba(0, 0, 0, 0.05)';
+                if (activeTab !== 'rejected') {
+                  e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.04)';
+                  e.currentTarget.style.borderColor = 'rgba(0, 0, 0, 0.05)';
+                }
               }}
             >
               <div style={{ position: 'relative', height: '180px', overflow: 'hidden' }}>

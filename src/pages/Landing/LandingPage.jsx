@@ -5,6 +5,9 @@ import { getAuthenticatedUser, clearAuthData, getStoredAuthData } from '../../ut
 // Hero section images removed as assets - using inline styles or URLs if needed
 import Loading from '../../components/Loading';
 import CourseModal from '../../components/CourseModal';
+import DistillComparisonSection from '../../components/DistillComparisonSection.jsx';
+import MentorsLinearCarousel from '../../components/MentorsLinearCarousel';
+import GuitarNotebookStrings from '../../components/GuitarNotebookStrings';
 import supabase from '../../supabaseClient'
 import dashboardImg from '../../assets/images/dashboard.png'
 import classroomImg from '../../assets/images/clasroom.png'
@@ -144,81 +147,111 @@ const topCourses = [
 const mentorsList = [
   {
     id: 1,
+    mentorId: 1,
     name: "Sarah Jenkins",
     role: "Senior UX Designer",
     company: "Google",
+    track: "Product & UX Design",
+    accentColor: "#5b8dee",
     image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80",
-    rating: 4.9,
+    rating: "4.9★",
     experience: "8+ Yrs Exp",
     mentees: "120+",
+    specialties: ["Design Systems", "User Research", "Accessibility"],
     about:
       "Sarah has over eight years of experience designing intuitive digital experiences for enterprise products used by millions of users worldwide. She specializes in user research, design systems, and accessibility, helping designers create products that are both visually compelling and highly functional."
   },
   {
     id: 2,
+    mentorId: 2,
     name: "David Chen",
     role: "Staff Engineer",
     company: "Netflix",
+    track: "Distributed Systems",
+    accentColor: "#2abfa3",
     image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80",
-    rating: 4.8,
+    rating: "4.8★",
     experience: "10+ Yrs Exp",
     mentees: "85+",
+    specialties: ["System Design", "Microservices", "Scale Architecture"],
     about:
       "David is a seasoned software engineer with more than a decade of experience building highly scalable microservices and distributed systems. He enjoys mentoring developers on system design, backend architecture, and engineering best practices for large-scale applications."
   },
   {
     id: 3,
+    mentorId: 3,
     name: "Emily Rodriguez",
     role: "Product Manager",
     company: "Airbnb",
+    track: "Product Strategy",
+    accentColor: "#e05fa0",
     image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=80",
-    rating: 4.9,
+    rating: "4.9★",
     experience: "6+ Yrs Exp",
     mentees: "200+",
+    specialties: ["0-to-1 Launch", "A/B Metrics", "PM Interviews"],
     about:
       "Emily is an experienced product leader who has guided cross-functional teams in building customer-centric products from idea to launch. She specializes in product strategy, agile methodologies, and data-driven decision-making, helping aspiring product managers develop impactful careers."
   },
   {
     id: 4,
+    mentorId: 4,
     name: "Michael Chang",
     role: "Frontend Lead",
     company: "Meta",
-    image: "https://ui-avatars.com/api/?name=Mentor&background=0D0D0D&color=fff",
-    rating: 4.7,
+    track: "Frontend Architecture",
+    accentColor: "#2563eb",
+    image: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=800&q=80",
+    rating: "4.7★",
     experience: "7+ Yrs Exp",
     mentees: "150+",
+    specialties: ["React Internals", "Performance", "Design Systems"],
     about:
       "Michael has extensive experience leading frontend teams and building scalable web applications using modern JavaScript frameworks. He is passionate about performance optimization, clean architecture, and helping developers master React and frontend engineering principles."
   },
   {
     id: 5,
+    mentorId: 5,
     name: "Jessica Lee",
     role: "Data Scientist",
     company: "Amazon",
+    track: "Machine Learning",
+    accentColor: "#f59e42",
     image: "https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=800&q=80",
-    rating: 4.9,
+    rating: "4.9★",
     experience: "9+ Yrs Exp",
     mentees: "95+",
+    specialties: ["Deep Learning", "Causal AI", "Python & SQL"],
     about:
       "Jessica specializes in machine learning, predictive analytics, and big data infrastructure. With nearly a decade of industry experience, she has worked on developing intelligent systems that transform complex data into actionable insights and enjoys mentoring professionals entering the field of data science."
   },
   {
     id: 6,
+    mentorId: 6,
     name: "Robert Fox",
     role: "Backend Developer",
     company: "Stripe",
+    track: "Backend Infrastructure",
+    accentColor: "#0ea5e9",
     image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
-    rating: 4.8,
+    rating: "4.8★",
     experience: "5+ Yrs Exp",
     mentees: "300+",
+    specialties: ["Payment APIs", "PostgreSQL", "Concurrency"],
     about:
       "Robert is a backend engineer with deep expertise in designing secure, high-performance APIs and payment infrastructures. He enjoys teaching developers about scalable backend systems, database optimization, and writing clean, maintainable code that can handle millions of transactions reliably."
   }
 ];
 
 
-// Interactive Particle Grid Component
-export const InteractiveGrid = ({ type = "repel" }) => {
+// Deterministic 2D pseudo-random helper for consistent grid accents
+const gridHash = (r, c) => {
+  const n = Math.sin(r * 127.1 + c * 311.7) * 43758.5453123
+  return n - Math.floor(n)
+}
+
+// Interactive Particle / Line Grid Component
+export const InteractiveGrid = ({ type = "repel", variant = "dots" }) => {
   const canvasRef = useRef(null)
   const mouse = useRef({ x: -1000, y: -1000 })
 
@@ -228,37 +261,88 @@ export const InteractiveGrid = ({ type = "repel" }) => {
     const ctx = canvas.getContext('2d')
     let animationFrameId
     let particles = []
+    let cols = 0
+    let rows = 0
+    let accentSegments = []
+    let accentNodes = []
+    let viewWidth = 0
+    let viewHeight = 0
 
-    const resize = () => {
-      if (!canvas) return
-      const dpr = window.devicePixelRatio || 1
-      const rect = canvas.getBoundingClientRect()
+    const initLinesGrid = (width, height) => {
+      const gap = 38
+      cols = Math.ceil(width / gap) + 3
+      rows = Math.ceil(height / gap) + 3
+      particles = new Array(rows * cols)
 
-      // Only resize if dimensions are valid and have actually changed
-      if (rect.width > 0 && rect.height > 0) {
-        // Set internal drawing buffer to match high-DPI scaling
-        canvas.width = rect.width * dpr
-        canvas.height = rect.height * dpr
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const bx = (c - 1) * gap
+          const by = (r - 1) * gap
+          particles[r * cols + c] = {
+            x: bx,
+            y: by,
+            baseX: bx,
+            baseY: by,
+            glow: 0
+          }
+        }
+      }
 
-        // Ensure CSS box stays the same
-        canvas.style.width = `${rect.width}px`
-        canvas.style.height = `${rect.height}px`
+      // Build deterministic sparse accent segments and intersection dots like the reference grid
+      accentSegments = []
+      accentNodes = []
+      const nodeSet = new Set()
 
-        // Scale the context globally to handle drawing units
-        ctx.scale(dpr, dpr)
+      let r = 1
+      while (r < rows - 1) {
+        let c = 1 + Math.floor(gridHash(r, 99) * 2)
+        while (c < cols - 1) {
+          const idx = r * cols + c
+          if (!nodeSet.has(idx)) {
+            nodeSet.add(idx)
+            accentNodes.push(idx)
 
-        initParticles()
+            // Horizontal accent trace extending across 1-4 cells
+            const leftExt = 1 + Math.floor(gridHash(r, c + 11) * 2)
+            const rightExt = 1 + Math.floor(gridHash(r, c + 23) * 3)
+            accentSegments.push({
+              dir: 'h',
+              fixed: r,
+              start: Math.max(0, c - leftExt),
+              end: Math.min(cols - 1, c + rightExt)
+            })
+
+            // Vertical accent trace on ~65% of active intersections
+            if (gridHash(r + 7, c + 31) > 0.35) {
+              const upExt = 1 + Math.floor(gridHash(r + 13, c) * 2)
+              const downExt = 1 + Math.floor(gridHash(r + 29, c) * 3)
+              accentSegments.push({
+                dir: 'v',
+                fixed: c,
+                start: Math.max(0, r - upExt),
+                end: Math.min(rows - 1, r + downExt)
+              })
+            }
+          }
+          c += 2 + Math.floor(gridHash(r + 3, c + 5) * 4)
+        }
+        r += 3 + (gridHash(r, 41) > 0.45 ? 1 : 0)
       }
     }
 
-    const initParticles = () => {
+    const initParticles = (width, height) => {
+      if (variant === 'lines') {
+        initLinesGrid(width, height)
+        return
+      }
+
       particles = []
       const gap = 20
-      const rows = Math.ceil(canvas.height / gap)
-      const cols = Math.ceil(canvas.width / gap)
+      const pRows = Math.ceil(height / gap)
+      const pCols = Math.ceil(width / gap)
 
-      for (let i = 0; i < rows; i++) {
-        for (let j = 0; j < cols; j++) {
+      for (let i = 0; i < pRows; i++) {
+        for (let j = 0; j < pCols; j++) {
           particles.push({
             x: j * gap + gap / 2,
             y: i * gap + gap / 2,
@@ -271,10 +355,152 @@ export const InteractiveGrid = ({ type = "repel" }) => {
       }
     }
 
-    const animate = () => {
-      // Use the actual CSS dimensions for clearing since ctx is scaled
+    const resize = () => {
+      if (!canvas) return
+      const dpr = window.devicePixelRatio || 1
       const rect = canvas.getBoundingClientRect()
-      ctx.clearRect(0, 0, rect.width, rect.height)
+
+      if (rect.width > 0 && rect.height > 0) {
+        viewWidth = rect.width
+        viewHeight = rect.height
+        canvas.width = rect.width * dpr
+        canvas.height = rect.height * dpr
+        canvas.style.width = `${rect.width}px`
+        canvas.style.height = `${rect.height}px`
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+        initParticles(rect.width, rect.height)
+      }
+    }
+
+    // Trace a smooth quadratic Bezier spline through displaced grid vertices
+    const traceLineSegment = (getPoint, start, end) => {
+      if (end <= start) return
+      const p0 = getPoint(start)
+      ctx.moveTo(p0.x, p0.y)
+      if (end - start === 1) {
+        const p1 = getPoint(end)
+        ctx.lineTo(p1.x, p1.y)
+        return
+      }
+      for (let k = start + 1; k < end; k++) {
+        const pk = getPoint(k)
+        const pNext = getPoint(k + 1)
+        const midX = (pk.x + pNext.x) * 0.5
+        const midY = (pk.y + pNext.y) * 0.5
+        ctx.quadraticCurveTo(pk.x, pk.y, midX, midY)
+      }
+      const pLast = getPoint(end)
+      ctx.lineTo(pLast.x, pLast.y)
+    }
+
+    const animateLines = () => {
+      ctx.clearRect(0, 0, viewWidth, viewHeight)
+
+      const mx = mouse.current.x
+      const my = mouse.current.y
+      const lensRadius = 190
+      const lensStrength = 0.44 // Radial convex dome bulge (< 1.25 prevents line folding)
+      const hasFocus =
+        mx > -lensRadius &&
+        mx < viewWidth + lensRadius &&
+        my > -lensRadius &&
+        my < viewHeight + lensRadius
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i]
+        let targetX = p.baseX
+        let targetY = p.baseY
+        let targetGlow = 0
+
+        if (hasFocus) {
+          const dx = p.baseX - mx
+          const dy = p.baseY - my
+          const distSq = dx * dx + dy * dy
+
+          if (distSq < lensRadius * lensRadius && distSq > 0.001) {
+            const dist = Math.sqrt(distSq)
+            const u = dist / lensRadius
+            const falloff = 1 - u * u
+            const bulge = lensStrength * falloff * falloff
+            targetX = p.baseX + dx * bulge
+            targetY = p.baseY + dy * bulge
+            targetGlow = falloff
+          }
+        }
+
+        p.x += (targetX - p.x) * 0.18
+        p.y += (targetY - p.y) * 0.18
+        p.glow += (targetGlow - p.glow) * 0.18
+      }
+
+      // 1. Base fine square grid lines
+      ctx.beginPath()
+      for (let r = 0; r < rows; r++) {
+        traceLineSegment((c) => particles[r * cols + c], 0, cols - 1)
+      }
+      for (let c = 0; c < cols; c++) {
+        traceLineSegment((r) => particles[r * cols + c], 0, rows - 1)
+      }
+      ctx.strokeStyle = 'rgba(15, 23, 42, 0.065)'
+      ctx.lineWidth = 1
+      ctx.stroke()
+
+      // 2. Highlighted horizontal & vertical trace segments (from reference grid)
+      ctx.beginPath()
+      for (let i = 0; i < accentSegments.length; i++) {
+        const seg = accentSegments[i]
+        if (seg.dir === 'h') {
+          traceLineSegment((c) => particles[seg.fixed * cols + c], seg.start, seg.end)
+        } else {
+          traceLineSegment((r) => particles[r * cols + seg.fixed], seg.start, seg.end)
+        }
+      }
+      ctx.strokeStyle = 'rgba(124, 108, 224, 0.18)'
+      ctx.lineWidth = 1
+      ctx.stroke()
+
+      // 3. Convex focus lens highlight over active cursor region
+      if (hasFocus) {
+        const gap = 38
+        const rMin = Math.max(0, Math.floor((my - lensRadius) / gap))
+        const rMax = Math.min(rows - 1, Math.ceil((my + lensRadius) / gap) + 2)
+        const cMin = Math.max(0, Math.floor((mx - lensRadius) / gap))
+        const cMax = Math.min(cols - 1, Math.ceil((mx + lensRadius) / gap) + 2)
+
+        const grad = ctx.createRadialGradient(mx, my, 0, mx, my, lensRadius)
+        grad.addColorStop(0, 'rgba(99, 102, 241, 0.24)')
+        grad.addColorStop(0.55, 'rgba(139, 92, 246, 0.12)')
+        grad.addColorStop(1, 'rgba(99, 102, 241, 0)')
+
+        ctx.beginPath()
+        for (let r = rMin; r <= rMax; r++) {
+          traceLineSegment((c) => particles[r * cols + c], cMin, cMax)
+        }
+        for (let c = cMin; c <= cMax; c++) {
+          traceLineSegment((r) => particles[r * cols + c], rMin, rMax)
+        }
+        ctx.strokeStyle = grad
+        ctx.lineWidth = 1.15
+        ctx.stroke()
+      }
+
+      // 4. Sparse intersection dots perched on the grid lines
+      ctx.fillStyle = 'rgba(139, 92, 246, 0.45)'
+      ctx.beginPath()
+      for (let i = 0; i < accentNodes.length; i++) {
+        const p = particles[accentNodes[i]]
+        if (!p) continue
+        const dotR = 1.85 + p.glow * 0.65
+        ctx.moveTo(p.x + dotR, p.y)
+        ctx.arc(p.x, p.y, dotR, 0, Math.PI * 2)
+      }
+      ctx.fill()
+
+      animationFrameId = requestAnimationFrame(animateLines)
+    }
+
+    const animateDots = () => {
+      ctx.clearRect(0, 0, viewWidth, viewHeight)
 
       particles.forEach(p => {
         let dx = mouse.current.x - p.x
@@ -324,7 +550,7 @@ export const InteractiveGrid = ({ type = "repel" }) => {
       })
       ctx.fill()
 
-      animationFrameId = requestAnimationFrame(animate)
+      animationFrameId = requestAnimationFrame(animateDots)
     }
 
     const handleMouseMove = (e) => {
@@ -347,19 +573,25 @@ export const InteractiveGrid = ({ type = "repel" }) => {
     window.addEventListener('resize', resize)
     window.addEventListener('mousemove', handleMouseMove)
     document.addEventListener('visibilitychange', handleVisibilityChange)
+    document.addEventListener('mouseleave', handleMouseLeave)
     canvas.addEventListener('mouseleave', handleMouseLeave)
 
     resize()
-    animate()
+    if (variant === 'lines') {
+      animateLines()
+    } else {
+      animateDots()
+    }
 
     return () => {
       window.removeEventListener('resize', resize)
       window.removeEventListener('mousemove', handleMouseMove)
       document.removeEventListener('visibilitychange', handleVisibilityChange)
+      document.removeEventListener('mouseleave', handleMouseLeave)
       canvas.removeEventListener('mouseleave', handleMouseLeave)
       cancelAnimationFrame(animationFrameId)
     }
-  }, [])
+  }, [type, variant])
 
   return <canvas ref={canvasRef} className="stitch-canvas-grid" />
 }
@@ -489,6 +721,7 @@ export default function LandingPage({
 
   const auraRef = useRef(null);
   const coursesCarouselRef = useRef(null);
+  const mentorsLinearRef = useRef(null);
   const mentorAccordionRef = useRef(null);
 
   const scrollMentorAccordion = (direction) => {
@@ -512,6 +745,14 @@ export default function LandingPage({
   }
 
   const scrollCarousel = (direction) => {
+    if (mentorsLinearRef.current) {
+      if (direction === 'left') {
+        mentorsLinearRef.current.stepPrev();
+      } else {
+        mentorsLinearRef.current.stepNext();
+      }
+      return;
+    }
     if (!coursesCarouselRef.current) return
     const scrollAmount = 450
     coursesCarouselRef.current.scrollBy({
@@ -577,7 +818,7 @@ export default function LandingPage({
   // Simplified About Us Section
 
   return (
-    <div className="landing-page-new font-sans">
+    <div className="landing-page-new">
 
       <nav className="simple-navbar">
         <div className="nav-container-new">
@@ -622,11 +863,11 @@ export default function LandingPage({
           >
             <source src={heroVideoUrl} type="video/mp4" />
           </video>
-          <InteractiveGrid />
+          <InteractiveGrid variant="lines" />
 
           <div className="stitch-hero-content">
             <h1 className="stitch-hero-heading">
-              Launch Your Career With <br />Industry Mentors
+              Launch Your Career With <br /><em>Industry Mentors</em>
             </h1>
             <p className="stitch-hero-subheading">
               Experience real-world projects, get direct referrals,
@@ -655,8 +896,7 @@ export default function LandingPage({
               <div className="stitch-search-actions">
                 <div className="stitch-search-pills">
                   <span className="stitch-search-pill active" onClick={() => navigate('/explore')} style={{ cursor: 'pointer' }}>All Mentors</span>
-                  <span className="stitch-search-pill" onClick={() => navigate('/explore')} style={{ cursor: 'pointer' }}>Popular</span>
-                  <span className="stitch-search-pill" onClick={() => navigate('/explore')} style={{ cursor: 'pointer' }}>Rising</span>
+                  <span className="stitch-search-pill" onClick={() => navigate('/explore?filter=popular&tab=courses')} style={{ cursor: 'pointer' }}>Popular</span>
                 </div>
                 <div className="stitch-search-btn-group">
                   <button className="stitch-search-btn" onClick={handleSearch}>
@@ -690,64 +930,19 @@ export default function LandingPage({
           </div>
         </div> */}
 
-        {/* Popular Courses Section */}
-        <section className="course-split-section stitch-courses-section" id="courses" style={{ backgroundColor: '#e5e7eb', margin: 0, paddingBottom: '60px', paddingTop: '60px' }}>
-          <div className="stitch-courses-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0 2rem', marginBottom: '1.5rem', width: '100%' }}>
-            <h2 className="stitch-courses-title" style={{ margin: 0, padding: 0 }}>Get Started with Popular Courses</h2>
-            <div className="stitch-carousel-nav" style={{ padding: '0 2rem' }}>
-              <button className="stitch-nav-btn" onClick={() => scrollCarousel('left')}>
-                <ArrowBackIcon />
-              </button>
-              <button className="stitch-nav-btn" onClick={() => scrollCarousel('right')}>
-                <ArrowForwardIcon />
-              </button>
-            </div>
-          </div>
-
-          <div className="stitch-courses-carousel" ref={coursesCarouselRef}>
-            {featuredPrograms.map((program, index) => {
-              const isReverse = index % 2 !== 0;
-              // Split title for styling (first word green, rest white/black)
-              const titleWords = program.title.split(' ');
-              const firstWord = titleWords[0];
-              const restOfTitle = titleWords.slice(1).join(' ');
-
-              return (
-                <div 
-                  key={program.id} 
-                  className={`course-split-card`}
-                  onClick={() => navigate(`/explore?q=${encodeURIComponent(program.title)}&tab=courses`)}
-                  style={{ cursor: 'pointer' }}
-                >
-                  <div className="course-split-image">
-                    {program.video ? (
-                      <video src={program.video} autoPlay loop muted playsInline />
-                    ) : (
-                      <img src={program.image} alt={program.title} />
-                    )}
-                  </div>
-
-                  <div className="course-split-content">
-                    <h4 className="course-split-category">{program.category}</h4>
-                    <h2 className="course-split-title">
-                      {firstWord} <span style={{ color: '#000' }}>{restOfTitle}</span>
-                    </h2>
-                    <p className="course-split-desc">
-                      {program.growthStat}. Master {program.tags.join(', ')}. {program.ribbon}.
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
+        {/* Popular Courses Section — Distill Comparison + Scanner Design */}
+        <DistillComparisonSection
+          onCourseClick={(title) => navigate(`/explore?q=${encodeURIComponent(title)}&tab=courses`)}
+        >
+          <InteractiveGrid variant="lines" />
+        </DistillComparisonSection>
 
         {/* Dark Bento Benefits Section */}
         <div className="premium-bento-transition"></div>
         <section className="premium-bento-section" id="benefits">
           <div className="premium-bento-container">
             <div className="premium-bento-header">
-              <h2>Accelerate Your Career</h2>
+              <h2>Accelerate <em>Your Career</em></h2>
               <p>Experience the future of mentorship and professional growth.</p>
             </div>
             
@@ -821,9 +1016,9 @@ export default function LandingPage({
           </div>
         </section>
 
-        {/* ─── STITCH MENTOR CTA SECTION (Vibe Aesthetic) ─── */}
+        {/* ─── STITCH MENTOR CTA SECTION (Interactive Guitar Notebook Strings) ─── */}
         <section className="stitch-cta-section">
-          <InteractiveGrid type="attract" />
+          <GuitarNotebookStrings />
           <div className="cta-aura-wrapper">
             <div className="cta-blob cta-blob-1"></div>
             <div className="cta-blob cta-blob-2"></div>
@@ -832,7 +1027,7 @@ export default function LandingPage({
           </div>
 
           <div className="stitch-cta-content">
-            <h2 className="stitch-cta-title">Empower The Next Generation</h2>
+            <h2 className="stitch-cta-title">Empower The <em>Next Generation</em></h2>
             <p className="stitch-cta-subtitle">
               Share your industry expertise and help students bridge the gap to their dream careers.
               Join Internify's global network of expert mentors today.
@@ -843,76 +1038,30 @@ export default function LandingPage({
           </div>
         </section>
 
-
-
-        {/* ─── STITCH MENTORS SECTION ─── */}
-        <section className="stitch-mentors-section" id="mentors">
-          <div className="stitch-mentors-container" style={{ maxWidth: '100%' }}>
-            <div className="stitch-courses-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', padding: '0 4rem', marginBottom: '1.5rem' }}>
-              <div>
-                <h2 className="stitch-courses-title" style={{ margin: 0, padding: 0, textAlign: 'left', color: '#f8fafc' }}>Meet Our Mentors</h2>
-              </div>
+        {/* ─── MEET OUR MENTORS SECTION (Linear White Card Carousel) ─── */}
+        <section className="mentors-linear-section" id="mentors">
+          <div className="stitch-courses-header mentors-linear-header">
+            <div>
+              <p className="distill-eyebrow">EXPERT 1-ON-1 GUIDANCE · MEET OUR MENTORS</p>
+              <h2 className="stitch-courses-title">
+                Learn Directly From <em>Industry Mentors</em>
+              </h2>
             </div>
-
-            <div className="mentor-accordion-wrapper" style={{ position: 'relative' }}>
-              <button 
-                className="mentor-scroll-btn left" 
-                onClick={() => scrollMentorAccordion('left')}
-                aria-label="Scroll left"
-              >
-                <span className="material-symbols-outlined">chevron_left</span>
+            <div className="stitch-carousel-nav">
+              <button className="stitch-nav-btn" onClick={() => scrollCarousel('left')} aria-label="Previous mentor">
+                <ArrowBackIcon />
               </button>
-              
-              <div className="mentor-accordion-container" ref={mentorAccordionRef}>
-                {mentorsList.slice(0, 7).map((mentor, index) => (
-                  <div 
-                    key={`acc-${mentor.id}-${index}`} 
-                    className="mentor-accordion-card"
-                    onClick={() => handleMentorClick(mentor.id)}
-                  >
-                    <img src={mentor.image} alt={mentor.name} className="mentor-accordion-img" />
-                    <div className="mentor-accordion-overlay"></div>
-                    
-                    <div className="mentor-accordion-content">
-                      <div className="mentor-meta" style={{ marginBottom: '12px' }}>
-                        <span className="mentor-company-pill">{mentor.company}</span>
-                        <div className="mentor-card-rating-inline">
-                          <StarRating rating={mentor.rating} />
-                        </div>
-                      </div>
-                      <div className="mentor-accordion-text">
-                        <h3>{mentor.name} <span className="material-symbols-outlined verified-icon" style={{ fontSize: '1.2rem', verticalAlign: 'middle', marginLeft: '4px' }}>verified</span></h3>
-                        <p style={{ color: '#cbd5e1', fontWeight: '500', marginBottom: '12px' }}>{mentor.role}</p>
-                        
-                        {/* Extra details shown only on hover */}
-                        <div className="mentor-accordion-details" style={{ display: 'flex', gap: '16px', borderTop: '1px solid rgba(255,255,255,0.15)', paddingTop: '12px', marginTop: '4px' }}>
-                          <div>
-                            <span style={{ display: 'block', fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '2px' }}>Experience</span>
-                            <strong style={{ fontSize: '1rem', color: '#fff' }}>{mentor.experience}</strong>
-                          </div>
-                          <div>
-                            <span style={{ display: 'block', fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '2px' }}>Mentees</span>
-                            <strong style={{ fontSize: '1rem', color: '#fff' }}>{mentor.mentees}</strong>
-                          </div>
-                        </div>
-                        <p style={{ marginTop: '12px', fontSize: '0.9rem', color: '#e2e8f0', lineHeight: '1.4', whiteSpace: 'normal', opacity: '0.9' }}>
-                          "{mentor.about}"
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <button 
-                className="mentor-scroll-btn right" 
-                onClick={() => scrollMentorAccordion('right')}
-                aria-label="Scroll right"
-              >
-                <span className="material-symbols-outlined">chevron_right</span>
+              <button className="stitch-nav-btn" onClick={() => scrollCarousel('right')} aria-label="Next mentor">
+                <ArrowForwardIcon />
               </button>
             </div>
           </div>
+
+          <MentorsLinearCarousel
+            ref={mentorsLinearRef}
+            mentors={mentorsList}
+            onMentorClick={(id) => navigate(`/mentor/${id}`)}
+          />
         </section>
 
 

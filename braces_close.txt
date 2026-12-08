@@ -1,0 +1,583 @@
+1:import { useState, useRef, useEffect } from 'react'
+4:import { useDashboardData } from '../../contexts/DashboardDataContext.jsx'
+8:function MentorLiveClassroom({ course, onBack, onNavigate }) {
+10:  const { refetch } = useDashboardData()
+21:    { id: 1, title: 'Introduction & Setup', status: 'completed' },
+22:    { id: 2, title: 'Components & Props', status: 'upcoming' },
+23:    { id: 3, title: 'State & Hooks', status: 'upcoming' },
+39:  })
+45:  })
+66:    }
+67:  }, [showAssessmentListModal])
+72:    }
+73:  }, [showSessionsModal])
+79:      const { data, error } = await supabase
+83:        .order('scheduled_date', { ascending: true })
+91:          time: new Date(session.scheduled_date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+92:        }))
+98:        });
+100:      }
+101:    } catch (err) {
+103:    } finally {
+105:    }
+106:  }
+114:      const { data, error } = await supabase
+118:        .order('created_at', { ascending: false })
+122:    } catch (err) {
+124:    }
+125:  }
+130:  }
+136:  }, [course, chatId])
+142:  }, [messages])
+149:    }
+154:        const { data, error } = await supabase
+158:          .order('created_at', { ascending: true })
+163:        }
+177:              } catch (e) {
+179:              }
+180:            }
+185:            } else if (!m.type && (m.content || '').match(/^https?:\/\//)) {
+187:            }
+193:              time: m.created_at ? new Date(m.created_at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true }) : getCurrentTime()
+194:            }
+195:          })
+198:        }
+199:      } catch (err) {
+201:      }
+202:    }
+205:  }, [chatId])
+213:      .channel(`chat:${chatId}`)
+218:        filter: `chat_id=eq.${chatId}`
+219:      }, (payload) => {
+240:            } catch (e) { }
+241:          }
+247:          } else if (!newMessage.type && (newMessage.content || '').startsWith('http')) {
+249:          }
+255:            time: newMessage.created_at ? new Date(newMessage.created_at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true }) : getCurrentTime()
+256:          }
+263:            newState[optimisticMatchIndex] = { ...newState[optimisticMatchIndex], ...msgForState }
+266:          }
+270:        })
+271:      })
+276:        }
+277:      })
+282:    }
+283:  }, [chatId])
+287:  const activeSession = sessions.find((s) => s.id === activeSessionId) || sessions[0] || {}
+305:    }
+306:  }, [visibleMessages])
+317:        console.warn('Missing context IDs for progress fetch:', { courseId, mentorId, studentId })
+319:      }
+322:        const { data, error } = await supabase
+332:        }
+343:            }
+344:          }))
+345:          console.log(`📊 Loaded progress for ${data.length} sessions`)
+346:        }
+347:      } catch (err) {
+349:      }
+350:    }
+353:  }, [course, userRole])
+357:    return now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })
+358:  }
+362:    console.log('💬 Attempting to send message:', { messageInput, chatId, userRole, currentUserId })
+367:    }
+373:    }
+382:    }
+392:      time: new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })
+393:    }
+397:    const { error } = await supabase
+405:    }
+411:  }
+418:        return { ...m, highlightColor: nextColor }
+419:      })
+422:  }
+429:        return { ...m, highlightColor: nextColor }
+430:      })
+433:  }
+440:  }
+445:  }
+452:    } else {
+454:    }
+455:  }
+459:  }
+467:    }
+472:      const fileName = `${activeSessionId}/docs/${Date.now()}_${file.name.replace(/\s+/g, '_')}`
+474:      const { data: uploadData, error: uploadError } = await supabase.storage
+481:      }
+484:      const { data: { publicUrl } } = supabase.storage
+501:      })
+503:      const { data: attachmentData, error: attachmentError } = await supabase
+514:        })
+521:      } else {
+523:      }
+536:      }
+538:      const { error: msgError } = await supabase
+545:      }
+555:        fileSize: `${Math.round(file.size / 1024)} KB`,
+560:      }
+564:    } catch (err) {
+567:    } finally {
+570:    }
+571:  }
+579:    }
+583:      const fileName = `${activeSessionId}/images/${Date.now()}_${file.name.replace(/\s+/g, '_')}`
+585:      const { data: uploadData, error: uploadError } = await supabase.storage
+592:      }
+595:      const { data: { publicUrl } } = supabase.storage
+610:      })
+612:      const { data: attachmentData, error: attachmentError } = await supabase
+623:        })
+630:      } else {
+632:      }
+644:      }
+646:      const { error: msgError } = await supabase
+653:      }
+665:      }
+669:    } catch (err) {
+672:    } finally {
+675:    }
+676:  }
+688:    }
+691:  }
+706:      const { data: attachmentData, error: attachmentError } = await supabase
+717:        })
+724:      }
+736:      }
+738:      const { error: msgError } = await supabase
+754:      }
+758:    } catch (err) {
+761:    }
+762:  }
+767:  }
+775:    }
+783:      const fileName = `${activeSessionId}/${Date.now()}_${file.name.replace(/\s+/g, '_')}`
+787:      const { data: uploadData, error: uploadError } = await supabase.storage
+794:      }
+797:      const { data: { publicUrl } } = supabase.storage
+805:      const { data: attachmentData, error: attachmentError } = await supabase
+815:        })
+823:      } else {
+825:      }
+838:      }
+842:      const { data: msgData, error: msgError } = await supabase
+850:      }
+860:        fileSize: `${(file.size / 1024 / 1024).toFixed(2)} MB`
+861:      }
+865:    } catch (err) {
+868:    } finally {
+871:    }
+872:  }
+878:    }
+884:      const { error } = await supabase
+893:        })
+901:      setNewAssessment({ title: '', description: '', dueDate: '' })
+905:    } catch (err) {
+908:    }
+909:  }
+916:    }
+923:      const { data: classData, error: dbError } = await supabase
+933:        })
+940:      }
+950:      })
+960:      }
+962:      const { error: msgError } = await supabase
+980:      }
+984:      setScheduleClassData({ title: '', scheduled_date: '', meeting_link: '' })
+987:    } catch (err) {
+990:    }
+991:  }
+1004:      })
+1014:      }
+1016:      const { error } = await supabase
+1034:      }
+1037:    } catch (err) {
+1040:    }
+1041:  }
+1056:    } : assessment
+1062:  }
+1070:      const { data: submissionsData, error: subError } = await supabase
+1078:      }
+1093:          const { data, error } = await supabase
+1100:        }
+1104:          const { data, error } = await supabase
+1111:        }
+1126:            },
+1128:          }
+1129:        })
+1130:      }
+1134:    } catch (error) {
+1139:    }
+1140:  }
+1145:      const { error } = await supabase
+1147:        .update({ status: 'completed', reviewed_at: new Date().toISOString() })
+1152:      setSubmissions(prev => prev.map(s => s.id === submissionId ? { ...s, status: 'completed' } : s))
+1154:        setSelectedSubmission(prev => ({ ...prev, status: 'completed' }))
+1155:      }
+1156:    } finally {
+1158:    }
+1159:  }
+1167:      const updatedData = { ...data, status: isApproved ? 'approved' : 'rejected' };
+1169:      const { error: msgError } = await supabase
+1171:        .update({ content: JSON.stringify(updatedData) })
+1178:        const { error: schedError } = await supabase
+1181:            scheduled_date: `${data.new_date}T${data.new_time}`
+1182:          })
+1195:          })
+1204:          content: `Reschedule ${action}d. The session is now set for ${new Date(data.new_date).toLocaleDateString()} at ${data.new_time}.`,
+1207:        }
+1210:      } else {
+1220:        }
+1226:          .update({ reschedule_request: false, reschedule_role: null, rescheduled_date: null })
+1228:      }
+1230:      alert(`Reschedule ${action}d successfully!`);
+1231:    } catch (err) {
+1234:    }
+1235:  }
+1243:    })
+1244:  }
+1256:        return prev.map((s) => (s.id === activeSessionId ? { ...s, status: 'upcoming' } : s))
+1257:      }
+1259:      const updated = prev.map((s) => (s.id === activeSessionId ? { ...s, status: 'completed' } : s))
+1264:      }
+1266:    })
+1281:          console.warn('Missing required IDs for progress update:', { courseId, sessionId, mentorId })
+1283:        }
+1285:        const { error } = await supabase
+1293:          }, {
+1295:          })
+1299:        } else {
+1300:          console.log(`✅ Session ${sessionId} progress updated to ${newCompletionStatus}`)
+1302:        }
+1303:      } catch (err) {
+1305:      }
+1306:    }
+1307:  }
+1311:      {/* Minimal top bar like inspo */}
+1312:      {/* V2 Glass Header */}
+1314:        <button className="live-back-btn-v2" onClick={onBack}>
+1318:        <div className="live-header-title-v2">{classroom.title}</div>
+1320:        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginLeft: 'auto' }}>
+1325:                onClick={() => setShowScheduleClassModal(true)}
+1327:                style={{ background: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6', border: '1px solid rgba(59, 130, 246, 0.2)' }}
+1333:                onClick={() => setShowSessionsModal(true)}
+1335:                style={{ background: 'rgba(14, 165, 233, 0.1)', color: '#0ea5e9', border: '1px solid rgba(14, 165, 233, 0.2)' }}
+1341:                onClick={() => setShowAssessmentListModal(true)}
+1343:                style={{ background: 'rgba(34, 197, 94, 0.1)', color: '#22c55e', border: '1px solid rgba(34, 197, 94, 0.2)' }}
+1349:                onClick={() => setShowAssessmentForm(true)}
+1351:                style={{ background: 'rgba(16, 185, 129, 0.1)', color: '#10b981', border: '1px solid rgba(16, 185, 129, 0.2)' }}
+1357:                onClick={handleAttachStudyMaterial}
+1359:                style={{ background: 'rgba(245, 158, 11, 0.1)', color: '#f59e0b', border: '1px solid rgba(245, 158, 11, 0.2)' }}
+1364:          )}
+1368:              onClick={() => setShowAssessmentListModal(true)}
+1370:              style={{ background: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6', border: '1px solid rgba(59, 130, 246, 0.2)' }}
+1374:          )}
+1377:            className={`live-complete-btn-v2 ${activeSession.status === 'completed' ? 'completed' : ''}`}
+1378:            onClick={handleCompleteSession}
+1381:              {activeSession.status === 'completed' ? 'check_circle' : 'radio_button_unchecked'}
+1383:            {activeSession.status === 'completed' ? 'Completed' : 'Mark Complete'}
+1388:      {/* Main chat area */}
+1390:        <div className="live-session-label">{activeSession.title}</div>
+1393:          <div className="live-chat-feed" ref={chatFeedRef}>
+1396:                key={message.id}
+1397:                className={`live-message ${String(message.sender_id) === String(currentUserId) ? 'from-learner' : 'from-mentor'}`}
+1400:                  className={`live-message-bubble ${message.highlightColor ? `highlight-${message.highlightColor}` : ''
+1401:                    }`}
+1403:                  {message.type === 'text' && <p>{message.content}</p>}
+1408:                        <div className="live-file-name">{message.fileName || message.content}</div>
+1409:                        {message.fileSize && <div className="live-file-meta">{message.fileSize}</div>}
+1412:                        href={message.file_url || message.fileUrl || '#'}
+1416:                        style={{ marginLeft: 'auto', color: '#64748b' }}
+1421:                  )}
+1425:                        src={message.imageUrl || message.file_url}
+1426:                        alt={message.fileName || message.content || 'Image'}
+1427:                        style={{ maxWidth: '100%', borderRadius: '8px' }}
+1430:                  )}
+1432:                    <a href={message.url} className="live-link-card" target="_blank" rel="noreferrer">
+1433:                      <div className="live-link-label">{message.linkLabel}</div>
+1434:                      <div className="live-link-url">{message.url}</div>
+1436:                  )}
+1440:                      <div className="voice-meta">Voice note • {message.duration}</div>
+1442:                  )}
+1450:                        <div className="study-material-name">{message.fileName || message.content}</div>
+1451:                        {message.fileSize && <div className="study-material-meta">{message.fileSize}</div>}
+1453:                      <a href={message.file_url || message.url} target="_blank" rel="noreferrer" className="study-material-download-btn">
+1457:                  )}
+1461:                      onClick={() => handleViewAssessment(message)}
+1462:                      style={{ cursor: 'pointer' }}
+1468:                      <h4 className="assessment-card-title">{message.assessmentTitle}</h4>
+1469:                      <p className="assessment-card-description">{message.assessmentDescription}</p>
+1471:                        <span className="assessment-due-date">Due: {new Date(message.assessmentDueDate).toLocaleDateString()}</span>
+1477:                          }}
+1483:                  )}
+1485:                    <div className="live-assessment-card" style={{ borderColor: '#3b82f6', background: '#eff6ff' }}>
+1488:                        <div className="assessment-badge" style={{ background: '#dbeafe', color: '#1d4ed8' }}>Scheduled Class</div>
+1490:                      <h4 className="assessment-card-title">{message.classTitle || (message.content && (() => { try { return JSON.parse(message.content).title } catch (e) { return 'Live Class' } })())}</h4>
+1491:                      <div className="assessment-card-footer" style={{ marginTop: '8px', flexDirection: 'column', alignItems: 'flex-start', gap: '8px' }}>
+1492:                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: '#475569' }}>
+1493:                          <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>event</span>
+1494:                          {new Date(message.classDate || (message.content && (() => { try { return JSON.parse(message.content).scheduled_date } catch (e) { return Date.now() } })())).toLocaleString()}
+1497:                          href={message.classLink || (message.content && (() => { try { return JSON.parse(message.content).meeting_link } catch (e) { return '#' } })())}
+1501:                          style={{ width: '100%', textAlign: 'center', textDecoration: 'none', background: '#3b82f6' }}
+1507:                  )}
+1520:                          }}
+1524:                          }}
+1528:                            <div className="assessment-badge" style={{ background: '#fef3c7', color: '#92400e' }}>Reschedule Request</div>
+1531:                          <div className="assessment-card-footer" style={{ marginTop: '8px', flexDirection: 'column', alignItems: 'flex-start', gap: '8px' }}>
+1532:                            <div style={{ fontSize: '14px', color: '#475569' }}>
+1533:                              <strong>Date:</strong> {new Date(data.new_date).toLocaleDateString()}
+1535:                            <div style={{ fontSize: '14px', color: '#475569' }}>
+1536:                              <strong>Time:</strong> {data.new_time}
+1539:                              <div style={{ fontSize: '13px', color: '#64748b', fontStyle: 'italic', background: '#f8fafc', padding: '6px', borderRadius: '4px', width: '100%' }}>
+1540:                                "{data.reason}"
+1542:                            )}
+1546:                    } catch (e) {
+1548:                    }
+1549:                  })()}
+1553:                        value={noteDraft}
+1554:                        onChange={(e) => setNoteDraft(e.target.value)}
+1565:                                  m.id === message.id ? { ...m, selfNote: trimmed } : m
+1568:                            }
+1571:                          }}
+1580:                          }}
+1589:                        <span className="self-note-label">Note:</span> {message.selfNote}
+1592:                  )}
+1600:                    }
+1607:                      <button type="button" onClick={() => handleToggleHighlight(message.id)}>
+1608:                        {message.highlightColor ? 'Remove highlight' : 'Highlight'}
+1616:                            onClick={() => handleSetHighlightColor(message.id, 'yellow')}
+1622:                            onClick={() => handleSetHighlightColor(message.id, 'red')}
+1628:                            onClick={() => handleSetHighlightColor(message.id, 'green')}
+1633:                      <button type="button" onClick={() => handleAddSelfNote(message.id)}>
+1636:                      <button type="button" onClick={() => handleReplyTo(message)}>
+1640:                  )}
+1642:                <div className="live-message-time">{message.time}</div>
+1644:            ))}
+1647:          <form className="live-message-input-container" onSubmit={handleSendMessage}>
+1652:              onClick={() => setShowAttachOptions((prev) => !prev)}
+1660:              onClick={handleAttachVoice}
+1661:              style={{ marginLeft: '8px', color: '#f97316' }}
+1663:              <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>mic</span>
+1669:                  {replyTo.content || replyTo.fileName || replyTo.linkLabel || replyTo.type}
+1674:                  onClick={() => setReplyTo(null)}
+1680:            )}
+1685:              value={messageInput}
+1686:              onChange={(e) => setMessageInput(e.target.value)}
+1688:            <button type="submit" className="live-send-btn" disabled={!messageInput.trim()}>
+1694:              <button className="attach-option-btn" onClick={handleAttachDocument}>
+1701:              <button className="attach-option-btn" onClick={handleAttachImage}>
+1711:              }}>
+1712:                <div className="attach-icon-circle green" style={{ background: '#ecfdf5', color: '#10b981' }}>
+1718:              <button className="attach-option-btn" onClick={handleAttachLink}>
+1725:              <button className="attach-option-btn" onClick={handleAttachStudyMaterial}>
+1726:                <div className="attach-icon-circle orange" style={{ background: '#fffbeb', color: '#f59e0b' }}>
+1732:          )}
+1734:          {/* Hidden File Inputs */}
+1737:            ref={docInputRef}
+1738:            onChange={handleDocSelected}
+1739:            style={{ display: 'none' }}
+1744:            ref={imageInputRef}
+1745:            onChange={handleImageSelected}
+1746:            style={{ display: 'none' }}
+1751:            ref={studyMaterialInputRef}
+1752:            onChange={handleStudyMaterialSelected}
+1753:            style={{ display: 'none' }}
+1758:          {/* Assessment Form Modal */}
+1760:            <div className="live-assessment-modal-overlay" onClick={() => setShowAssessmentForm(false)}>
+1761:              <div className="live-assessment-modal" onClick={(e) => e.stopPropagation()}>
+1766:                    onClick={() => setShowAssessmentForm(false)}
+1778:                      value={newAssessment.title}
+1779:                      onChange={(e) => setNewAssessment({ ...newAssessment, title: e.target.value })}
+1788:                      value={newAssessment.description}
+1789:                      onChange={(e) => setNewAssessment({ ...newAssessment, description: e.target.value })}
+1797:                      value={newAssessment.dueDate}
+1798:                      onChange={(e) => setNewAssessment({ ...newAssessment, dueDate: e.target.value })}
+1805:                    onClick={handleSendAssessment}
+1813:                      setNewAssessment({ title: '', description: '', dueDate: '' })
+1814:                    }}
+1821:          )}
+1823:          {/* Assessment List Modal for Mentors */}
+1825:            <div className="live-assessment-modal-overlay" style={{ zIndex: 10001 }} onClick={() => setShowAssessmentListModal(false)}>
+1826:              <div className="live-assessment-modal" onClick={(e) => e.stopPropagation()}>
+1827:                <div className="assessment-modal-header" style={{ justifyContent: 'space-between', alignItems: 'center', display: 'flex' }}>
+1829:                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+1835:                      }}
+1849:                      }}
+1851:                      <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>add</span>
+1854:                    <button className="modal-close-btn" onClick={() => setShowAssessmentListModal(false)}>
+1864:                          key={assessment.id || idx}
+1866:                          onClick={() => handleViewAssessment(assessment)}
+1877:                          }}
+1879:                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+1880:                            <h4 style={{ margin: 0, fontSize: '16px', color: '#1e293b' }}>{assessment.title}</h4>
+1881:                            <span style={{ fontSize: '12px', padding: '4px 8px', borderRadius: '12px', background: '#f1f5f9', color: '#64748b' }}>
+1882:                              Due: {new Date(assessment.due_date).toLocaleDateString()}
+1885:                          <p style={{ margin: 0, fontSize: '14px', color: '#64748b', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+1886:                            {assessment.description}
+1888:                          <div style={{ alignSelf: 'flex-end', fontSize: '12px', color: '#64748b', fontWeight: '500', display: 'flex', gap: '8px', alignItems: 'center' }}>
+1889:                            <span>Submissions: {assessment.assessment_submissions?.[0]?.count || 0}</span>
+1894:                              }}
+1901:                      ))}
+1904:                    <div className="empty-state" style={{ textAlign: 'center', padding: '40px 0', color: '#94a3b8' }}>
+1910:                        }}
+1922:                        }}
+1924:                        <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>add</span>
+1928:                  )}
+1932:          )}
+1934:          {/* Upcoming Sessions Modal */}
+1936:            <div className="live-assessment-modal-overlay" style={{ zIndex: 10001 }} onClick={() => setShowSessionsModal(false)}>
+1937:              <div className="live-assessment-modal" style={{ maxWidth: '600px' }} onClick={(e) => e.stopPropagation()}>
+1938:                <div className="assessment-modal-header" style={{ justifyContent: 'space-between', alignItems: 'center', display: 'flex' }}>
+1939:                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+1940:                    <span className="material-symbols-outlined" style={{ color: '#0ea5e9' }}>event_list</span>
+1941:                    <h2 style={{ margin: 0 }}>Upcoming Sessions</h2>
+1943:                  <button className="modal-close-btn" onClick={() => setShowSessionsModal(false)}>
+1948:                <div className="assessment-modal-body" style={{ maxHeight: '70vh', overflowY: 'auto', padding: '16px' }}>
+1950:                    <div style={{ textAlign: 'center', padding: '40px' }}>
+1951:                      <span className="material-symbols-outlined" style={{ fontSize: '32px', animation: 'spin 1s linear infinite' }}>sync</span>
+1955:                    <div style={{ textAlign: 'center', padding: '40px', color: '#94a3b8' }}>
+1956:                      <span className="material-symbols-outlined" style={{ fontSize: '48px' }}>event_busy</span>
+1960:                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+1963:                          key={session.id}
+1972:                          }}
+1974:                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+1975:                            <div style={{ flex: 1 }}>
+1976:                              <h4 style={{ margin: '0 0 4px 0', color: '#1e293b' }}>{session.title}</h4>
+1977:                              <div style={{ display: 'flex', gap: '12px', fontSize: '13px', color: '#64748b' }}>
+1978:                                <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+1979:                                  <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>calendar_month</span>
+1980:                                  {session.date}
+1982:                                <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+1983:                                  <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>schedule</span>
+1984:                                  {session.time}
+1996:                            }}>
+1997:                              {session.is_complete ? 'Completed' : 'Upcoming'}
+2008:                            }}>
+2009:                              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
+2010:                                <span className="material-symbols-outlined" style={{ fontSize: '18px', color: '#f59e0b' }}>history_toggle_off</span>
+2011:                                <span style={{ fontSize: '13px', fontWeight: '600', color: '#92400e' }}>Reschedule Requested</span>
+2014:                              <div style={{ fontSize: '13px', color: '#475569', marginBottom: '10px' }}>
+2015:                                <strong>Proposed:</strong> {new Date(session.rescheduled_date).toLocaleString()}
+2017:                                  <div style={{ marginTop: '4px', fontStyle: 'italic', fontSize: '12px' }}>
+2018:                                    "{session.reschedule_reason}"
+2020:                                )}
+2039:                                  }}
+2044:                                  }}
+2046:                                  <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>history_toggle_off</span>
+2065:                                  }}
+2070:                                  }}
+2072:                                  <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>edit_calendar</span>
+2075:                              )}
+2077:                          )}
+2080:                            <div style={{ display: 'flex', gap: '8px', marginTop: '12px' }}>
+2083:                                  href={session.meeting_link}
+2087:                                  style={{ flex: 2, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', textDecoration: 'none', padding: '8px 16px', fontSize: '13px' }}
+2089:                                  <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>video_call</span>
+2092:                              )}
+2108:                                }}
+2113:                                }}
+2115:                                <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>calendar_month</span>
+2119:                          )}
+2121:                      ))}
+2123:                  )}
+2127:          )}
+2130:          {/* Schedule Class Modal */}
+2132:            <div className="live-assessment-modal-overlay" onClick={() => setShowScheduleClassModal(false)}>
+2133:              <div className="live-assessment-modal" onClick={(e) => e.stopPropagation()}>
+2138:                    onClick={() => setShowScheduleClassModal(false)}
+2150:                      value={scheduleClassData.title}
+2151:                      onChange={(e) => setScheduleClassData({ ...scheduleClassData, title: e.target.value })}
+2159:                      value={scheduleClassData.scheduled_date}
+2160:                      onChange={(e) => setScheduleClassData({ ...scheduleClassData, scheduled_date: e.target.value })}
+2169:                      value={scheduleClassData.meeting_link}
+2170:                      onChange={(e) => setScheduleClassData({ ...scheduleClassData, meeting_link: e.target.value })}
+2175:                  <button className="btn-secondary" onClick={() => setShowScheduleClassModal(false)}>Cancel</button>
+2176:                  <button className="btn-primary" onClick={handleScheduleClass} style={{ background: '#3b82f6' }}>
+2182:          )}
+2187:      {/* Bottom sessions bar */}
+2191:            key={session.id}
+2193:            className={`live-session-chip ${session.status} ${session.id === activeSessionId ? 'current' : ''
+2194:              }`}
+2195:            onClick={() => setActiveSessionId(session.id)}
+2197:            <span className="live-session-title">{session.title}</span>
+2203:                  : 'Upcoming'}
+2206:        ))}
+2210:          onClick={() => setShowCompletionModal(true)}
+2220:              style={{ backgroundColor: '#22c55e', marginLeft: '12px' }}
+2224:              }}
+2231:              style={{ backgroundColor: '#eab308', marginLeft: '12px' }}
+2232:              onClick={handleAttachStudyMaterial}
+2237:        )}
+2240:      {/* Course Completion Modal */}
+2242:        <div className="live-completion-modal-overlay" onClick={() => setShowCompletionModal(false)}>
+2243:          <div className="live-completion-modal" onClick={(e) => e.stopPropagation()}>
+2258:                onClick={onBack}
+2269:                }}
+2276:      )}
+2278:      {/* Mentor Assessment Review Modal */}
+2284:          }}>
+2287:              onClick={(e) => e.stopPropagation()}
+2291:                  {selectedSubmission ? 'Review Submission' : selectedAssessment.title}
+2297:                  }}
+2311:                        {selectedSubmission.student?.name?.charAt(0) || 'S'}
+2314:                        <h3 className="student-name-large">{selectedSubmission.student?.name || 'Student'}</h3>
+2315:                        <p className="student-email">{selectedSubmission.student?.email}</p>
+2316:                        <p className="submission-meta">Submitted: {formatDate(selectedSubmission.submitted_at)}</p>
+2320:                          }`}>
+2321:                          {selectedSubmission.status === 'completed' ? 'Completed' : 'Pending Review'}
+2344:                                    <div key={index} style={{ margin: '12px 0', borderRadius: '8px', overflow: 'hidden', border: '1px solid #e2e8f0' }}>
+2346:                                        src={url}
+2347:                                        alt={alt}
+2348:                                        style={{ width: '100%', height: 'auto', maxHeight: '400px', objectFit: 'contain', display: 'block', backgroundColor: '#f8fafc' }}
+2352:                                }
+2353:                                return <a key={index} href={url} target="_blank" rel="noopener noreferrer" style={{ color: '#3b82f6', textDecoration: 'underline' }}>{alt || url}</a>
+2354:                              }
+2355:                              return <span key={index}>{part}</span>
+2356:                            })}
+2359:                      })()}
+2365:                          <h3 className="card-title">Attachments ({selectedSubmission.assessment_attachments.length})</h3>
+2371:                              <div key={att.id} className="attachment-item" style={{ flexDirection: isImage ? 'column' : 'row', alignItems: isImage ? 'flex-start' : 'center' }}>
+2372:                                <div style={{ display: 'flex', alignItems: 'center', width: '100%' }}>
+2373:                                  <span className="icon">{isImage ? '�️' : '�📎'}</span>
+2375:                                    <a href={att.file_url} target="_blank" rel="noopener noreferrer" className="file-name">
+2376:                                      {att.file_name}
+2378:                                    <span className="file-type">{isImage ? 'Image' : 'Document'}</span>
+2380:                                  <a href={att.file_url} download target="_blank" rel="noopener noreferrer" className="download-btn">
+2385:                                  <div style={{ marginTop: '12px', width: '100%', borderRadius: '8px', overflow: 'hidden', border: '1px solid #e2e8f0' }}>
+2387:                                      src={att.file_url}
+2388:                                      alt={att.file_name}
+2389:                                      style={{ width: '100%', height: 'auto', maxHeight: '400px', objectFit: 'contain', display: 'block', backgroundColor: '#f8fafc' }}
+2392:                                )}
+2395:                          })}
+2398:                    )}
+2403:                          onClick={() => handleMarkComplete(selectedSubmission.id)}
+2405:                          disabled={isMarkingComplete}
+2409:                          }}
+2411:                          {isMarkingComplete ? '⏳ Marking...' : '✓ Mark as Complete'}
+2414:                    )}
+2419:                    {/* Assessment Details Card */}
+2424:                            <h3 className="mentor-assessment-title">{selectedAssessment.title}</h3>
+2425:                            <p className="mentor-assessment-description">{selectedAssessment.description}</p>
+2431:                            <span className="meta-value">{selectedAssessment.course_id}</span>
+2435:                            <span className="meta-value">{formatDate(selectedAssessment.due_date)}</span>
+2448:                        <span className="submission-count">{submissions.length} Total</span>
+2460:                            <div key={sub.id} className="mentor-submission-card" onClick={() => setSelectedSubmission(sub)}>
+2463:                                  {sub.student?.name?.charAt(0) || 'S'}
+2466:                                  <p className="student-name">{sub.student?.name || 'Student'}</p>
+2467:                                  <p className="submission-date">{formatDate(sub.submitted_at)}</p>
+2472:                                <span className={`mini-status ${sub.status === 'completed' ? 'status-completed' : 'status-pending'}`}>
+2473:                                  {sub.status}
+2480:                          ))}
+2482:                      )}
+2485:                )}
+2490:      }
+2492:        isOpen={showRescheduleModal}
+2493:        onClose={() => setShowRescheduleModal(false)}
+2494:        onConfirm={handleRescheduleConfirm}
+2495:        sessionDetails={selectedSession}
+2499:        isOpen={isResponseModalOpen}
+2500:        onClose={() => setIsResponseModalOpen(false)}
+2501:        sessionDetails={selectedSession}
+2502:        onApprove={(s) => handleRescheduleResponse(s, 'approve')}
+2503:        onReject={(s) => handleRescheduleResponse(s, 'reject')}
+2507:}

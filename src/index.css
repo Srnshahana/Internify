@@ -381,7 +381,7 @@ h4,
   height: 250px;
   background: linear-gradient(to bottom, transparent, #ffffff);
   pointer-events: none;
-  z-index: 5;
+  z-index: 2;
 }
 
 @media (max-width: 768px) {
@@ -397,7 +397,7 @@ h4,
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 2;
+  z-index: 3;
   pointer-events: none;
   opacity: 1 !important;
   transition: none !important;
@@ -435,18 +435,23 @@ h4,
 }
 
 .stitch-hero-heading {
-  font-family: 'Inter', sans-serif !important;
-  font-size: clamp(2.5rem, 6vw, 4.2rem) !important;
-  font-weight: 500 !important;
-  line-height: 1.1 !important;
+  font-family: "Newsreader", Georgia, serif !important;
+  font-size: clamp(2.8rem, 6.2vw, 4.75rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.05 !important;
   margin-bottom: 2rem !important;
-  letter-spacing: -0.015em !important;
-  color: #0f172a !important;
+  letter-spacing: -0.025em !important;
+  color: #0F1115 !important;
   text-align: center !important;
   width: 100% !important;
   max-width: 1100px;
   margin-left: auto !important;
   margin-right: auto !important;
+}
+
+.stitch-hero-heading em {
+  font-style: italic;
+  font-weight: 400;
 }
 
 .stitch-hero-subheading {
@@ -466,7 +471,7 @@ h4,
 
 @media (max-width: 768px) {
   .stitch-hero-heading {
-    font-size: clamp(2.2rem, 10vw, 3rem) !important;
+    font-size: clamp(2.4rem, 10vw, 3.2rem) !important;
     margin-bottom: 1.5rem !important;
   }
 
@@ -41380,12 +41385,26 @@ html {
 
 /* ─── STITCH COURSES SECTION ─── */
 .stitch-courses-section {
-  padding: 80px 5% 100px !important;
-  margin-top: -20px;
-  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%) !important;
+  padding: 60px 0 80px !important;
+  margin-top: 0;
+  background: #ffffff !important;
   position: relative;
   overflow: hidden;
   z-index: 10;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.stitch-courses-section::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 110px;
+  background: linear-gradient(to bottom, transparent, #f8fafc);
+  pointer-events: none;
+  z-index: 4;
 }
 
 .stitch-courses-header {
@@ -41395,6 +41414,8 @@ html {
   margin-bottom: 0.5rem;
   width: 100%;
   max-width: none;
+  position: relative;
+  z-index: 10;
 }
 
 .course-split-desc {
@@ -41407,13 +41428,19 @@ html {
 }
 
 .stitch-courses-title {
-  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-  font-weight: 500;
-  color: #0f172a;
+  font-family: "Newsreader", Georgia, serif !important;
+  font-size: clamp(2rem, 3.6vw, 3rem) !important;
+  font-weight: 400 !important;
+  color: #0F1115 !important;
   margin-top: 0;
   margin-bottom: 0;
-  letter-spacing: -0.04em;
-  line-height: 1.1;
+  letter-spacing: -0.025em !important;
+  line-height: 1.05 !important;
+}
+
+.stitch-courses-title em {
+  font-style: italic;
+  font-weight: 400;
 }
 
 .stitch-carousel-nav {
@@ -49402,12 +49429,14 @@ input[type="date"].onboarding-input::-webkit-calendar-picker-indicator:hover {
 }
 
 .stitch-cta-btn:hover,
-.stitch-cta-btn:focus {
-  background: #0f172a;
+.stitch-cta-btn:focus,
+.stitch-cta-btn:focus-visible {
+  background: #2563EB;
   color: #ffffff;
   transform: translateY(-5px);
-  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.15);
-  border-color: #0f172a;
+  box-shadow: 0 20px 50px rgba(37, 99, 235, 0.35);
+  border-color: #2563EB;
+  outline: none;
 }
 
 @media (max-width: 1024px) {
@@ -52499,4 +52528,1184 @@ div.live-message.from-mentor div.live-message-bubble.live-message-media-only {
   border: none !important;
   box-shadow: none !important;
   padding: 4px !important;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   DISTILL "BUILT FOR PEOPLE. READ BY MACHINES." MENTOR COMPARISON CONVEYOR
+   ══════════════════════════════════════════════════════════════════════════ */
+.distill-mentors-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 80px 0 100px;
+  background-color: #ffffff;
+  color: #0F1115;
+  overflow: hidden;
+  font-family: var(--sans, 'Inter', system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+.distill-courses-section::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 110px;
+  background: linear-gradient(to bottom, transparent, #f8fafc);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.distill-header-container {
+  display: grid;
+  grid-template-columns: 1fr 34vw;
+  gap: 4vw;
+  padding: 0 8.9vw 40px;
+  max-width: 1600px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 30;
+}
+
+.distill-eyebrow {
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-weight: 500;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #2A2E35;
+  margin-bottom: 14px;
+}
+
+.distill-headline {
+  font-family: "Newsreader", Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(32px, 3.2vw, 56px) !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.025em !important;
+  color: #0F1115 !important;
+  margin: 0 !important;
+}
+
+.distill-headline em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.distill-right-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+
+.distill-lead {
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 400;
+  font-size: clamp(14px, 1.05vw, 18px);
+  line-height: 1.55;
+  color: #2A2E35;
+  max-width: 34vw;
+  margin-bottom: 22px;
+}
+
+.distill-btn-explore {
+  height: 40px;
+  padding: 0 24px;
+  border-radius: 9999px;
+  background: #2563EB;
+  color: #ffffff;
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s ease;
+}
+
+.distill-btn-explore:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+}
+
+/* --- CONVEYOR BELT CONTAINER --- */
+.distill-belt-wrap {
+  position: relative;
+  width: 100%;
+  height: calc(52vh + 140px);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  margin-top: 10px;
+  z-index: 10;
+}
+
+.distill-belt-wrap.is-dragging {
+  cursor: grabbing;
+}
+
+/* Stacked layers */
+.distill-layer-codes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent 0, #000 10vw);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10vw);
+  z-index: 1;
+}
+
+.distill-layer-cards {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+canvas.distill-layer-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Scanner Line positioned at 25% X axis */
+.distill-scan {
+  position: absolute;
+  left: 25%;
+  top: 56px;
+  height: calc(52vh + 40px);
+  width: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.distill-scan-core {
+  position: absolute;
+  left: -2px;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(to bottom, #60A5FA 0%, #2563EB 12%, #2563EB 88%, #60A5FA 100%);
+  box-shadow: 0 0 10px 2px rgba(37, 99, 235, 0.85), 0 0 34px 10px rgba(59, 130, 246, 0.45);
+}
+
+.distill-scan-halo {
+  position: absolute;
+  left: 0;
+  top: 4%;
+  height: 92%;
+  width: 42px;
+  background: linear-gradient(to right, rgba(59, 130, 246, 0.55), transparent);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+/* Floating Badge Counter */
+.distill-badge {
+  position: absolute;
+  left: 25%;
+  top: 10px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 35;
+  pointer-events: none;
+}
+
+.distill-badge-label {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 11.5px;
+  color: #8B9098;
+  letter-spacing: 0.02em;
+}
+
+.distill-badge-pill {
+  height: 26px;
+  border-radius: 9999px;
+  overflow: hidden;
+  box-shadow: 0 0 18px rgba(37, 99, 235, 0.35);
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-weight: 500;
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+}
+
+.distill-badge-num {
+  background: #2563EB;
+  color: #ffffff;
+  padding: 0 11px 0 13px;
+  min-width: 8.2ch;
+  text-align: right;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font-variant-numeric: tabular-nums;
+}
+
+.distill-badge-pct {
+  background: #DBEAFE;
+  color: #1D4ED8;
+  font-size: 11px;
+  padding: 0 12px 0 10px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* --- CARDS & CODE BLOCKS --- */
+.distill-card-item, .distill-code-item {
+  position: absolute;
+  top: 70px;
+  left: 0;
+  width: 46vw;
+  height: 52vh;
+  will-change: transform, clip-path;
+  user-select: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.distill-card-item {
+  border-radius: 1.6vw;
+  overflow: hidden;
+  color: #0F1115;
+  font-family: "Newsreader", Georgia, serif;
+  container-type: inline-size;
+  background: linear-gradient(145deg, #EFF6FF 0%, #DBEAFE 100%);
+  border: 1.5px solid rgba(59, 130, 246, 0.28);
+  box-shadow: 0 22px 48px -12px rgba(37, 99, 235, 0.16), 0 8px 20px -4px rgba(15, 23, 42, 0.08);
+}
+
+/* Shared card header */
+.distill-k-nav {
+  position: absolute;
+  top: 4cqw;
+  left: 4.4cqw;
+  right: 4.4cqw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+}
+
+.distill-k-logo-group {
+  display: flex;
+  align-items: center;
+  gap: 1.3cqw;
+}
+
+.distill-k-logo-svg {
+  width: 5.4cqw;
+  height: 4.2cqw;
+  stroke: currentColor;
+  stroke-width: 3.2;
+  fill: none;
+}
+
+.distill-k-logo-text {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 500;
+  font-size: 4.2cqw;
+  letter-spacing: -0.03em;
+}
+
+.distill-k-menu {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  list-style: none;
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 500;
+  font-size: 1.45cqw;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.distill-k-menu .pill-active {
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  background: rgba(255, 255, 255, 0.78);
+  color: #0F1115;
+  padding: 0.65cqw 1.6cqw;
+  border-radius: 9999px;
+}
+
+/* Bottom Content for Course Cards */
+.distill-mentor-bottom {
+  position: absolute;
+  bottom: 4cqw;
+  left: 4.4cqw;
+  right: 4.4cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5cqw;
+  z-index: 10;
+}
+
+.mentor-avatar-row {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+}
+
+.mentor-chip-img {
+  width: 7.5cqw;
+  height: 7.5cqw;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(15, 23, 42, 0.15);
+}
+
+.mentor-chip-name {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 3.6cqw;
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0 0 0.4cqw 0;
+  color: #0F1115;
+}
+
+.mentor-chip-role {
+  font-size: 1.8cqw;
+  color: #475569;
+  margin: 0;
+}
+
+.distill-card-item .stats-group {
+  display: flex;
+  align-items: flex-end;
+  gap: 4cqw;
+}
+
+.distill-card-item .stat-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.distill-card-item .stat-val {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 400;
+  font-size: 6.4cqw;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: #0F1115;
+}
+
+.distill-card-item .stat-lbl {
+  font-size: 1.75cqw;
+  color: #475569;
+  margin-top: 0.6cqw;
+}
+
+.distill-card-item .stats-divider {
+  width: 1px;
+  height: 5.5cqw;
+  background: rgba(15, 23, 42, 0.14);
+}
+
+.distill-card-item .home-tagline {
+  font-size: 2.05cqw;
+  line-height: 1.38;
+  color: #334155;
+}
+
+/* Price Card Specific Layout */
+.card-pricing {
+  background: radial-gradient(120% 90% at 20% 110%, #2563EB 0%, #3B82F6 35%, #93C5FD 62%, #EFF6FF 100%) !important;
+  color: #0F172A !important;
+}
+
+.card-pricing .distill-k-logo-svg { stroke: #0F172A; }
+.card-pricing .distill-k-menu .pill-active { border-color: rgba(15, 23, 42, 0.4); }
+
+.distill-price-content {
+  position: absolute;
+  inset: 0;
+  padding: 4.4cqw;
+}
+
+.distill-price-content .price-val {
+  position: absolute;
+  top: 38%;
+  left: 4.4cqw;
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 12cqw;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: #2A1406;
+}
+
+.distill-price-content .price-val sup {
+  font-size: 0.4em;
+  vertical-align: 0.7em;
+}
+
+.distill-price-content .price-sub {
+  position: absolute;
+  top: 62%;
+  left: 4.4cqw;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 1.6cqw;
+  opacity: 0.75;
+  letter-spacing: 0.08em;
+  color: #2A1406;
+}
+
+.distill-price-content .price-plans {
+  position: absolute;
+  right: 4.4cqw;
+  top: 36%;
+  width: 36cqw;
+  display: flex;
+  flex-direction: column;
+}
+
+.distill-price-content .plan-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.4cqw 0;
+  border-top: 1px solid rgba(42, 20, 6, 0.25);
+  font-size: 1.8cqw;
+  font-weight: 500;
+  color: #2A1406;
+}
+
+.distill-price-content .btn-pilot {
+  position: absolute;
+  bottom: 4cqw;
+  left: 4.4cqw;
+  background: #2A1406;
+  color: #F7E6D6;
+  border-radius: 9999px;
+  padding: 1.2cqw 2.8cqw;
+  font-size: 1.6cqw;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+}
+
+/* --- TWIN CODE BLOCKS --- */
+.distill-code-item {
+  overflow: hidden;
+  container-type: inline-size;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.distill-code-html {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #7A7F88;
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-weight: 400;
+  font-size: 1.56cqw;
+  line-height: 1.39;
+  white-space: pre;
+}
+
+.distill-code-meta {
+  position: absolute;
+  left: 51%;
+  top: 0;
+  color: #B3B8BF;
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-weight: 400;
+  font-size: 1.56cqw;
+  line-height: 1.39;
+  white-space: pre;
+}
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+@media (max-width: 767px) {
+  .distill-mentors-section {
+    padding: 60px 0 80px;
+  }
+  .distill-header-container {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 0 20px 24px;
+  }
+  .distill-headline {
+    font-size: 32px !important;
+  }
+  .distill-lead {
+    font-size: 14px;
+    max-width: none;
+  }
+  .distill-card-item, .distill-code-item {
+    width: 84vw;
+    height: 54vw;
+  }
+  .distill-belt-wrap {
+    height: calc(54vw + 120px);
+  }
+  .distill-scan {
+    height: calc(54vw + 30px);
+  }
+  .distill-layer-codes {
+    mask-image: linear-gradient(90deg, transparent 0, #000 12vw);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12vw);
+  }
+}
+
+
+/* Course Badges in Conveyor */
+.mentor-badge-company {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 500;
+  font-size: 2.7cqw;
+  letter-spacing: -0.015em;
+  color: #0F1115;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  padding: 0.55cqw 1.7cqw;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.mentor-verified-check {
+  font-size: 3cqw !important;
+  color: #2563eb !important;
+  vertical-align: middle;
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   3D PERSPECTIVE RING CAROUSEL FOR POPULAR COURSES
+   ═════════════════════════════════════════════════════════════════ */
+.courses-3d-stage {
+  position: relative;
+  width: 100vw;
+  max-width: 100%;
+  height: 640px;
+  perspective: 1400px;
+  perspective-origin: 50% 48%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  margin: 10px 0 20px 0;
+  z-index: 10;
+}
+
+.courses-3d-floor-aura {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  width: 100vw;
+  max-width: 100%;
+  height: 200px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse 90% 45% at 50% 50%, rgba(15, 23, 42, 0.08) 0%, rgba(15, 23, 42, 0.02) 75%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.courses-3d-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.course-ring-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 440px;
+  height: 520px;
+  margin-left: -220px;
+  margin-top: -260px;
+  background: #ffffff;
+  border-radius: 26px;
+  box-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.16), 0 12px 24px -8px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(226, 232, 240, 0.95);
+  overflow: hidden;
+  backface-visibility: hidden;
+  will-change: transform, opacity, filter;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.course-ring-card:hover {
+  box-shadow: 0 32px 70px -16px rgba(15, 23, 42, 0.22), 0 16px 32px -8px rgba(15, 23, 42, 0.12), 0 0 0 1.5px rgba(59, 130, 246, 0.4);
+}
+
+.ring-card-media {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.ring-card-video,
+.ring-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ring-media-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0) 40%, rgba(15, 23, 42, 0.45) 100%);
+  pointer-events: none;
+}
+
+.ring-badge-pill {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  z-index: 2;
+}
+
+.ring-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.ring-growth-chip {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #0f172a;
+  font-size: 11.5px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  z-index: 2;
+}
+
+.ring-chip-icon {
+  font-size: 14px !important;
+  color: #10b981;
+}
+
+.ring-card-body {
+  padding: 20px 22px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.ring-card-category {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: block;
+  margin-bottom: 4px;
+  font-family: 'Inter', sans-serif;
+}
+
+.ring-card-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 0 0 12px 0;
+  letter-spacing: -0.02em;
+}
+
+.ring-tags-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.ring-tag-pill {
+  font-size: 11px;
+  font-weight: 500;
+  color: #475569;
+  background: #f1f5f9;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.ring-tag-pill.more {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.ring-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.ring-ribbon-text {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 500;
+  max-width: 65%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ring-explore-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ring-explore-btn:hover {
+  transform: translateX(2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.ring-btn-arrow {
+  font-size: 14px !important;
+}
+
+.courses-3d-hint {
+  display: none;
+}
+
+/* Tablet, Mobile & Ultrawide Breakpoints for 3D Ring */
+@media (min-width: 1500px) {
+  .courses-3d-stage {
+    height: 660px;
+  }
+  .course-ring-card {
+    width: 470px;
+    height: 540px;
+    margin-left: -235px;
+    margin-top: -270px;
+  }
+  .ring-card-media {
+    height: 270px;
+  }
+  .ring-card-title {
+    font-size: 21px;
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .courses-3d-stage {
+    height: 610px;
+  }
+  .course-ring-card {
+    width: 410px;
+    height: 500px;
+    margin-left: -205px;
+    margin-top: -250px;
+  }
+  .ring-card-media {
+    height: 240px;
+  }
+  .ring-card-title {
+    font-size: 19px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .courses-3d-stage {
+    height: 560px;
+  }
+  .course-ring-card {
+    width: 360px;
+    height: 470px;
+    margin-left: -180px;
+    margin-top: -235px;
+  }
+  .ring-card-media {
+    height: 220px;
+  }
+  .ring-card-title {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .courses-3d-stage {
+    height: 480px;
+    margin: 0 0 10px 0;
+  }
+  .course-ring-card {
+    width: 295px;
+    height: 420px;
+    margin-left: -147.5px;
+    margin-top: -210px;
+    border-radius: 20px;
+  }
+  .ring-card-media {
+    height: 180px;
+  }
+  .ring-card-title {
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+  .ring-card-body {
+    padding: 14px 16px;
+  }
+  .courses-3d-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    justify-content: center;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 10px;
+  }
+  .courses-3d-hint .material-symbols-outlined {
+    font-size: 16px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   DISTILL COURSE CARD SOFT IMAGE WASH & TRACK TYPOGRAPHY
+   ══════════════════════════════════════════════════════════════════════════ */
+.distill-card-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.22;
+  filter: saturate(0.75) contrast(0.92);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.distill-card-light-wash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(239, 246, 255, 0.88) 0%, rgba(219, 234, 254, 0.72) 52%, rgba(191, 219, 254, 0.86) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.distill-course-track {
+  display: inline-block;
+  font-size: 1.65cqw;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #1D4ED8;
+  margin-bottom: 0.7cqw;
+}
+
+.distill-course-title {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 4cqw;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #0F1115;
+  margin: 0;
+  max-width: 92%;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   MEET OUR MENTORS — LINEAR HORIZONTAL CAROUSEL (POPULAR COURSE CARD UI)
+   ══════════════════════════════════════════════════════════════════════════ */
+.mentors-linear-section {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(to bottom, #f8fafc 0%, #f1f5f9 50%, #ffffff 100%);
+  padding: 56px 0 80px;
+  overflow: hidden;
+  z-index: 15;
+}
+
+.mentors-linear-header {
+  padding: 0 3.5rem;
+  margin-bottom: 1.75rem;
+  align-items: flex-end;
+}
+
+.mentors-linear-stage {
+  position: relative;
+  width: 100vw;
+  max-width: 100%;
+  height: 560px;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.mentors-linear-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.mentors-linear-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.course-ring-card.mentor-linear-card {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  width: 420px;
+  height: 515px;
+  margin-left: 0;
+  margin-top: 0;
+  background: linear-gradient(180deg, #ffffff 0%, #EFF6FF 100%);
+  border: 1px solid rgba(59, 130, 246, 0.22);
+  box-shadow: 0 22px 46px -12px rgba(37, 99, 235, 0.14), 0 8px 20px -6px rgba(15, 23, 42, 0.08);
+  will-change: transform;
+  backface-visibility: visible;
+  transition: box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mentor-card-portrait {
+  object-position: center 18%;
+}
+
+.mentor-linear-name {
+  margin-bottom: 4px !important;
+}
+
+.mentor-linear-role {
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #64748b;
+  margin: 0 0 12px 0;
+}
+
+@media (min-width: 1500px) {
+  .mentors-linear-stage {
+    height: 580px;
+  }
+  .course-ring-card.mentor-linear-card {
+    width: 440px;
+    height: 530px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .mentors-linear-header {
+    padding: 0 2rem;
+  }
+  .mentors-linear-stage {
+    height: 510px;
+  }
+  .course-ring-card.mentor-linear-card {
+    width: 350px;
+    height: 465px;
+  }
+}
+
+@media (max-width: 640px) {
+  .mentors-linear-section {
+    padding: 40px 0 60px;
+  }
+  .mentors-linear-header {
+    padding: 0 1.25rem;
+    align-items: center;
+  }
+  .mentors-linear-stage {
+    height: 460px;
+  }
+  .course-ring-card.mentor-linear-card {
+    width: 295px;
+    height: 420px;
+    border-radius: 20px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   UNIFIED LANDING PAGE TYPOGRAPHY — HERO NEWSREADER EDITORIAL SYSTEM
+   Matches the Hero Heading font-family, weight, tracking, and <em> accents
+   across all Landing Page sections while preserving icons & monospace code.
+   ══════════════════════════════════════════════════════════════════════════ */
+.landing-page-new {
+  font-family: "Newsreader", Georgia, serif;
+}
+
+.landing-page-new *:not(.material-symbols-outlined):not(code):not(pre):not(.distill-code-html):not(.distill-code-meta):not(.distill-badge-num):not(.distill-badge-pct) {
+  font-family: "Newsreader", Georgia, serif !important;
+}
+
+.landing-page-new .stitch-hero-subheading,
+.landing-page-new .distill-lead,
+.landing-page-new .premium-bento-header p,
+.landing-page-new .bento-desc,
+.landing-page-new .stitch-cta-subtitle,
+.landing-page-new .stitch-faq-a {
+  font-weight: 400 !important;
+  letter-spacing: -0.012em !important;
+}
+
+.landing-page-new .premium-bento-header h2,
+.landing-page-new .stitch-cta-title,
+.landing-page-new .stitch-faq-title {
+  font-family: "Newsreader", Georgia, serif !important;
+  font-weight: 400 !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.025em !important;
+  color: #0F1115 !important;
+  background: none !important;
+  -webkit-text-fill-color: #0F1115 !important;
+}
+
+.landing-page-new .premium-bento-header h2 em,
+.landing-page-new .stitch-cta-title em,
+.landing-page-new .stitch-faq-title em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.landing-page-new .bento-title {
+  font-weight: 500 !important;
+  letter-spacing: -0.02em !important;
+  color: #0F1115 !important;
+}
+
+.landing-page-new .stitch-faq-q {
+  font-weight: 500 !important;
+  font-size: 1.25rem !important;
+  letter-spacing: -0.015em !important;
+  color: #0F1115 !important;
+}
+
+.landing-page-new .nav-logo-text,
+.landing-page-new .nav-links-center a,
+.landing-page-new .nav-aux-link,
+.landing-page-new .nav-login-btn-new {
+  letter-spacing: -0.015em;
+}
+
+.landing-page-new .distill-course-title {
+  font-weight: 400 !important;
+  font-size: 4cqw;
+  letter-spacing: -0.025em;
+}
+
+.landing-page-new .ring-card-title {
+  font-weight: 500 !important;
+  font-size: 21px !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   INTERACTIVE GUITAR NOTEBOOK STRINGS — EMPOWER THE NEXT GENERATION CTA
+   ══════════════════════════════════════════════════════════════════════════ */
+.guitar-notebook-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.guitar-sound-pill {
+  position: absolute;
+  bottom: 24px;
+  right: 32px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  background: rgba(239, 246, 255, 0.9);
+  border: 1px solid rgba(37, 99, 235, 0.28);
+  color: #1D4ED8;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.25s ease;
+}
+
+.guitar-sound-pill:hover {
+  background: #2563EB;
+  color: #ffffff;
+  border-color: #2563EB;
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.28);
+}
+
+.guitar-sound-pill.is-muted {
+  background: rgba(248, 250, 252, 0.9);
+  border-color: rgba(15, 23, 42, 0.15);
+  color: #64748b;
+  box-shadow: none;
+}
+
+.guitar-sound-pill .material-symbols-outlined {
+  font-size: 16px !important;
+}
+
+@media (max-width: 768px) {
+  .guitar-sound-pill {
+    bottom: 14px;
+    right: 16px;
+    font-size: 12px;
+    padding: 6px 12px;
+  }
 }

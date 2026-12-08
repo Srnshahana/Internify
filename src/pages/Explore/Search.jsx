@@ -157,6 +157,7 @@ export default function Explore({
   renderStars,
   initialQuery,
   initialTab,
+  initialFilter,
   onMentorClick,
   onBookSession,
   isLoading = false,
@@ -187,7 +188,7 @@ export default function Explore({
         supabase
           .from('mentors_details')
           .select('id, mentor_id, name, profile_image, category, about, address, is_verified, is_platformAssured, rating'),
-        supabase.from('courses').select('course_id, title, image, description, estimated_time, career_field, price_range').order('title', { ascending: true }),
+        supabase.from('courses').select('course_id, title, image, description, estimated_time, career_field, price_range, is_popular').order('title', { ascending: true }),
         supabase.from('mentor_courses').select('mentor_id, course_id')
       ])
 
@@ -385,30 +386,32 @@ export default function Explore({
 
 
   const filteredCourses = useMemo(() => {
-    if (!query) return coursesToUse
-    // If using API courses, filter them directly
+    let baseCourses = coursesToUse;
     if (apiCourses.length > 0) {
-      const lowerQuery = query.toLowerCase()
-      return coursesToUse.filter((course) => {
-        if (!course) return false
-        const title = (course.title || course.name || '').toLowerCase()
-        const category = (course.category || course.career_field || '').toLowerCase()
-        const description = (course.description || '').toLowerCase()
-        const careerField = (course.career_field || '').toLowerCase()
-        const skillLevel = (course.skill_level || '').toLowerCase()
-        return title.includes(lowerQuery) ||
-          category.includes(lowerQuery) ||
-          description.includes(lowerQuery) ||
-          careerField.includes(lowerQuery) ||
-          skillLevel.includes(lowerQuery)
-      })
+      baseCourses = apiCourses;
     }
-    try {
-      return searchCourses(query)
-    } catch (e) {
-      return []
+
+    if (initialFilter === 'popular') {
+      baseCourses = baseCourses.filter(c => c.is_popular);
     }
-  }, [coursesToUse, query, apiCourses])
+
+    if (!query) return baseCourses
+
+    const lowerQuery = query.toLowerCase()
+    return baseCourses.filter((course) => {
+      if (!course) return false
+      const title = (course.title || course.name || '').toLowerCase()
+      const category = (course.category || course.career_field || '').toLowerCase()
+      const description = (course.description || '').toLowerCase()
+      const careerField = (course.career_field || '').toLowerCase()
+      const skillLevel = (course.skill_level || '').toLowerCase()
+      return title.includes(lowerQuery) ||
+        category.includes(lowerQuery) ||
+        description.includes(lowerQuery) ||
+        careerField.includes(lowerQuery) ||
+        skillLevel.includes(lowerQuery)
+    })
+  }, [coursesToUse, query, apiCourses, initialFilter])
 
   return (
     <div className="explore-page-new">
