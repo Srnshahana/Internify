@@ -26,31 +26,47 @@ export default function GuitarNotebookStrings() {
   const masterGainRef = useRef(null);
   const soundEnabledRef = useRef(true);
   const [soundEnabled, setSoundEnabled] = useState(true);
+  const [audioRunning, setAudioRunning] = useState(false);
 
-  // Initialize and resume Web Audio API automatically whenever allowed by browser
+  // Initialize and resume Web Audio API safely
   const ensureAudioReady = useCallback(() => {
-    if (!soundEnabledRef.current) return null;
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return null;
       if (!audioCtxRef.current) {
-        audioCtxRef.current = new AudioCtx();
-        const master = audioCtxRef.current.createGain();
+        const ctx = new AudioCtx();
+        const master = ctx.createGain();
         master.gain.value = soundEnabledRef.current ? 0.30 : 0;
-        master.connect(audioCtxRef.current.destination);
+        master.connect(ctx.destination);
         masterGainRef.current = master;
+        audioCtxRef.current = ctx;
+
+        ctx.onstatechange = () => {
+          setAudioRunning(ctx.state === 'running');
+        };
       }
+
+      const ctx = audioCtxRef.current;
       if (masterGainRef.current) {
         masterGainRef.current.gain.setTargetAtTime(
           soundEnabledRef.current ? 0.30 : 0,
-          audioCtxRef.current.currentTime,
+          ctx.currentTime,
           0.015
         );
       }
-      if (audioCtxRef.current.state === 'suspended') {
-        audioCtxRef.current.resume().catch(() => {});
+
+      if (ctx.state === 'running') {
+        setAudioRunning(true);
+      } else if (ctx.state === 'suspended' && soundEnabledRef.current) {
+        ctx.resume()
+          .then(() => {
+            if (ctx.state === 'running') {
+              setAudioRunning(true);
+            }
+          })
+          .catch(() => {});
       }
-      return audioCtxRef.current;
+      return ctx;
     } catch {
       return null;
     }
@@ -70,21 +86,18 @@ export default function GuitarNotebookStrings() {
       const duration = Math.min(1.65, Math.max(0.85, 320 / freq));
       const gainLevel = Math.min(0.45, Math.max(0.08, strength * 0.36));
 
-      // Voice envelope gain
       const voiceGain = ctx.createGain();
       voiceGain.gain.setValueAtTime(0.0001, now);
       voiceGain.gain.linearRampToValueAtTime(gainLevel, now + 0.005);
       voiceGain.gain.exponentialRampToValueAtTime(gainLevel * 0.42, now + 0.14);
       voiceGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
-      // Dynamic lowpass filter simulating string brightness decay
       const filter = ctx.createBiquadFilter();
       filter.type = 'lowpass';
       filter.Q.value = 1.4;
       filter.frequency.setValueAtTime(Math.min(5200, freq * (4.5 + strength * 2.5)), now);
       filter.frequency.exponentialRampToValueAtTime(Math.max(260, freq * 1.45), now + duration * 0.65);
 
-      // Subtle stereo panning along cursor X position
       if (typeof ctx.createStereoPanner === 'function') {
         const panner = ctx.createStereoPanner();
         panner.pan.value = Math.max(-0.5, Math.min(0.5, pan));
@@ -96,7 +109,6 @@ export default function GuitarNotebookStrings() {
 
       filter.connect(voiceGain);
 
-      // Primary acoustic body tone (triangle + warm 2nd harmonic)
       const osc1 = ctx.createOscillator();
       osc1.type = 'triangle';
       osc1.frequency.setValueAtTime(freq, now);
@@ -108,7 +120,6 @@ export default function GuitarNotebookStrings() {
       osc2Gain.gain.setValueAtTime(0.32, now);
       osc2Gain.gain.exponentialRampToValueAtTime(0.04, now + duration * 0.5);
 
-      // Subtle sawtooth harmonic sheen that decays fast on pluck
       const osc3 = ctx.createOscillator();
       osc3.type = 'sawtooth';
       osc3.frequency.setValueAtTime(freq, now);
@@ -122,7 +133,6 @@ export default function GuitarNotebookStrings() {
       osc3.connect(osc3Gain);
       osc3Gain.connect(filter);
 
-      // Brief pick/finger transient click
       const bufferSize = Math.floor(ctx.sampleRate * 0.014);
       const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
       const data = noiseBuffer.getChannelData(0);
@@ -150,11 +160,25 @@ export default function GuitarNotebookStrings() {
     if (ctx.state === 'running') {
       triggerVoice();
     } else if (ctx.state === 'suspended') {
-      ctx.resume().then(triggerVoice).catch(() => {});
+      ctx.resume().then(() => {
+        setAudioRunning(ctx.state === 'running');
+        triggerVoice();
+      }).catch(() => {});
     }
   }, [ensureAudioReady]);
 
   const toggleSound = () => {
+    const ctx = ensureAudioReady();
+
+    // If audio is still suspended by browser policy, clicking the pill activates sound first instead of muting it
+    if (soundEnabled && ctx && ctx.state !== 'running') {
+      ctx.resume().then(() => {
+        setAudioRunning(ctx.state === 'running');
+        playGuitarPluck(329.63, 0.55, 0);
+      }).catch(() => {});
+      return;
+    }
+
     const next = !soundEnabled;
     soundEnabledRef.current = next;
     setSoundEnabled(next);
@@ -168,8 +192,7 @@ export default function GuitarNotebookStrings() {
     }
 
     if (next) {
-      ensureAudioReady();
-      playGuitarPluck(329.63, 0.5, 0);
+      playGuitarPluck(329.63, 0.55, 0);
     }
   };
 
@@ -198,7 +221,6 @@ export default function GuitarNotebookStrings() {
       const startY = (h - (count - 1) * gap) * 0.5;
       strings = [];
       for (let i = 0; i < count; i++) {
-        // Assign ascending guitar pitch from bottom strings to top strings
         const noteIdx = (count - 1 - i) % GUITAR_NOTES_HZ.length;
         strings.push({
           baseY: startY + i * gap,
@@ -227,11 +249,38 @@ export default function GuitarNotebookStrings() {
       }
     };
 
-    // Prepare audio context immediately on mount and resume on any interaction
     ensureAudioReady();
+
     const handleUnlock = () => {
       if (soundEnabledRef.current) {
         ensureAudioReady();
+      }
+    };
+
+    const pluckNearestOnClick = (clientX, clientY) => {
+      handleUnlock();
+      const rect = canvas.getBoundingClientRect();
+      const nx = clientX - rect.left;
+      const ny = clientY - rect.top;
+      if (nx < 0 || nx > rect.width || ny < 0 || ny > rect.height) return;
+
+      let closest = null;
+      let minDist = Infinity;
+      for (let i = 0; i < strings.length; i++) {
+        const d = Math.abs(ny - strings[i].baseY);
+        if (d < minDist) {
+          minDist = d;
+          closest = strings[i];
+        }
+      }
+      if (closest && minDist < 42) {
+        closest.pluckX = Math.max(40, Math.min(width - 40, nx));
+        closest.vel += 260;
+        closest.disp += 8;
+        closest.energy = 0.85;
+        closest.lastPluckTime = performance.now();
+        const pan = ((nx / (width || 1)) * 2 - 1) * 0.45;
+        playGuitarPluck(closest.freq, 0.72, pan);
       }
     };
 
@@ -294,6 +343,11 @@ export default function GuitarNotebookStrings() {
 
     const handleMouseMove = (e) => {
       processPointerPosition(e.clientX, e.clientY);
+    };
+
+    const handlePointerClick = (e) => {
+      if (e.target && e.target.closest('button')) return;
+      pluckNearestOnClick(e.clientX, e.clientY);
     };
 
     const handleTouchMove = (e) => {
@@ -374,11 +428,14 @@ export default function GuitarNotebookStrings() {
 
     window.addEventListener('resize', resize);
     window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('click', handlePointerClick);
     window.addEventListener('touchstart', handleTouchMove, { passive: true });
     window.addEventListener('touchmove', handleTouchMove, { passive: true });
     window.addEventListener('pointerdown', handleUnlock, { passive: true });
+    window.addEventListener('pointerup', handleUnlock, { passive: true });
+    window.addEventListener('mousedown', handleUnlock, { passive: true });
+    window.addEventListener('touchend', handleUnlock, { passive: true });
     window.addEventListener('keydown', handleUnlock, { passive: true });
-    window.addEventListener('wheel', handleUnlock, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
 
     resize();
@@ -388,14 +445,23 @@ export default function GuitarNotebookStrings() {
       cancelAnimationFrame(animId);
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('click', handlePointerClick);
       window.removeEventListener('touchstart', handleTouchMove);
       window.removeEventListener('touchmove', handleTouchMove);
       window.removeEventListener('pointerdown', handleUnlock);
+      window.removeEventListener('pointerup', handleUnlock);
+      window.removeEventListener('mousedown', handleUnlock);
+      window.removeEventListener('touchend', handleUnlock);
       window.removeEventListener('keydown', handleUnlock);
-      window.removeEventListener('wheel', handleUnlock);
       document.removeEventListener('mouseleave', handleMouseLeave);
     };
   }, [ensureAudioReady, playGuitarPluck]);
+
+  const pillLabel = !soundEnabled
+    ? 'Unmute'
+    : audioRunning
+      ? 'Mute'
+      : 'Enable Sound';
 
   return (
     <>
@@ -404,14 +470,12 @@ export default function GuitarNotebookStrings() {
         type="button"
         className={`guitar-sound-pill ${soundEnabled ? 'is-on' : 'is-muted'}`}
         onClick={toggleSound}
-        title={soundEnabled ? 'Mute guitar sound' : 'Unmute guitar sound'}
+        title={soundEnabled ? (audioRunning ? 'Mute guitar sound' : 'Click to enable browser audio') : 'Unmute guitar sound'}
       >
         <span className="material-symbols-outlined">
-          {soundEnabled ? 'music_note' : 'volume_off'}
+          {!soundEnabled ? 'volume_off' : audioRunning ? 'music_note' : 'volume_up'}
         </span>
-        <span>
-          {soundEnabled ? 'Mute' : 'Unmute'}
-        </span>
+        <span>{pillLabel}</span>
       </button>
     </>
   );
